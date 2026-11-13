@@ -1,0 +1,17 @@
+# Compilados y Maven
+target/
+out/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA (Ignorar toda la carpeta local)
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Sistema Operativo y otros editores
+.DS_Store
+Thumbs.db
+.vscode/
