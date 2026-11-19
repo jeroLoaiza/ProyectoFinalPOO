@@ -1,4 +1,4 @@
 package proyectofinal.mvc.controller;
 
-public class GameController {
+public class ControladorJuego {
 }
