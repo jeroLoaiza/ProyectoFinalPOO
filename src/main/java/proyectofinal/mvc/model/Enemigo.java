@@ -4,7 +4,7 @@ public abstract class Enemigo extends EntidadEspacial{
     private int vida;
     private int dano;
 
-    public Enemigo(int x, int y, int ancho, int alto, int velocidad, int vida, int danio) {
+    public Enemigo(int x, int y, int ancho, int alto, int velocidad, int vida, int dano) {
         super(x, y, ancho, alto, velocidad);
         this.vida = vida;
         this.dano = dano;
