@@ -2,20 +2,20 @@ package proyectofinal.mvc.model;
 
 public abstract class Enemigo extends EntidadEspacial{
     private int vida;
-    private int dano;
+    private int impacto;
 
-    public Enemigo(int x, int y, int ancho, int alto, int velocidad, int vida, int dano) {
+    public Enemigo(int x, int y, int ancho, int alto, int velocidad, int vida, int impacto) {
         super(x, y, ancho, alto, velocidad);
         this.vida = vida;
-        this.dano = dano;
+        this.impacto = impacto;
     }
 
-    public int getDano() {
-        return dano;
+    public int getImpacto() {
+        return impacto;
     }
 
-    public void setDano(int dano) {
-        this.dano = dano;
+    public void setImpacto(int impacto) {
+        this.impacto = impacto;
     }
 
     public int getVida() {
