@@ -29,4 +29,8 @@ public abstract class EntidadEspacial {
     public int getY() {
         return y;
     }
+
+    public int getAncho() {
+        return ancho;
+    }
 }
