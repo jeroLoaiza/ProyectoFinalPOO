@@ -1,4 +1,4 @@
-package proyectofinal.mvc.model;
+package proyectofinal.mvc.modelo;
 
 /**
  * Clase que representa el registro del jugador en la parrtida.

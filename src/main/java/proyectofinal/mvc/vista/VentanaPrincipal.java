@@ -1,4 +1,4 @@
-package proyectofinal.mvc.view;
+package proyectofinal.mvc.vista;
 
 public class VentanaPrincipal {
 }

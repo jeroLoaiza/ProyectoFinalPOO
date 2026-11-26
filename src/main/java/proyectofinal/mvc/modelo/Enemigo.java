@@ -1,4 +1,4 @@
-package proyectofinal.mvc.model;
+package proyectofinal.mvc.modelo;
 
 public abstract class Enemigo extends EntidadEspacial{
     private int vida;

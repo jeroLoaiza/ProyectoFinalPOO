@@ -1,4 +1,4 @@
-package proyectofinal.mvc.model;
+package proyectofinal.mvc.modelo;
 
 public class ItemEspacial extends EntidadEspacial{
 

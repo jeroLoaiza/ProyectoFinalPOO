@@ -1,4 +1,4 @@
-package proyectofinal.mvc.controller;
+package proyectofinal.mvc.controlador;
 
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;

@@ -1,4 +1,4 @@
-package proyectofinal.mvc.model;
+package proyectofinal.mvc.modelo;
 
 public class NaveJugador extends EntidadEspacial {
     private String nombre;

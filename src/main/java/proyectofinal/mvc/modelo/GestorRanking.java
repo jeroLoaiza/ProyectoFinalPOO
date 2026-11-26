@@ -1,4 +1,4 @@
-package proyectofinal.mvc.model;
+package proyectofinal.mvc.modelo;
 
 import java.io.BufferedReader;
 import java.io.File;
