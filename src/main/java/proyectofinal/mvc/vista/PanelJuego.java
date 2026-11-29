@@ -1,3 +1,10 @@
+/**
+ * Panel de juego que maneja la visualización y dibujo de todos los elementos del juego.
+ * Controles de renderizado, HUD y gestión de sprites.
+ *
+ * @version 1.0
+ * @author Kevin Kacen Ng
+ */
 package proyectofinal.mvc.vista;
 import proyectofinal.mvc.modelo.Asteroide;
 import proyectofinal.mvc.modelo.EntidadEspacial;
@@ -25,6 +32,11 @@ public class PanelJuego extends JPanel {
     private Image spriteVida;
     private Image spritePoder;
 
+    /**
+     * Constructor del panel de juego.
+     *
+     * @param jugador la nave del jugador que se visualizará
+     */
     public PanelJuego(NaveJugador jugador){
         this.jugador = jugador;
         this.setBackground(Color.BLACK);
@@ -32,14 +44,27 @@ public class PanelJuego extends JPanel {
         cargarImagenes();
     }
 
+    /**
+     * Establece la lista de entidades a renderizar.
+     *
+     * @param entidades la lista de entidades espaciales
+     */
     public void setEntidades(List<EntidadEspacial> entidades) {
         this.entidades = entidades;
     }
 
+    /**
+     * Establece el tiempo transcurrido en el juego.
+     *
+     * @param tiempoSegundos el tiempo en segundos
+     */
     public void setTiempoSegundos(int tiempoSegundos) {
         this.tiempoSegundos = tiempoSegundos;
     }
 
+    /**
+     * Carga las imágenes (sprites) de los elementos del juego.
+     */
     private void cargarImagenes(){
         try{
             spriteNaveJugador1 = ImageIO.read(getClass().getResource("/imagenes/nave.png"));
@@ -60,6 +85,11 @@ public class PanelJuego extends JPanel {
         }
     }
 
+    /**
+     * Dibuja todos los elementos del juego en el panel.
+     *
+     * @param g el contexto gráfico
+     */
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
@@ -73,6 +103,11 @@ public class PanelJuego extends JPanel {
         dibujarHUD(g2d);
     }
 
+    /**
+     * Dibuja la nave del jugador.
+     *
+     * @param g el contexto gráfico 2D
+     */
     private void dibujarJugador(Graphics2D g){
         int x = jugador.getX();
         int y = jugador.getY();
@@ -86,6 +121,11 @@ public class PanelJuego extends JPanel {
         }
     }
 
+    /**
+     * Dibuja todas las entidades espaciales en el panel.
+     *
+     * @param g el contexto gráfico 2D
+     */
     private void dibujarEntidades(Graphics2D g){
         for(EntidadEspacial entidad : entidades){
             if(entidad == null || entidad.getBounds() == null) {
@@ -113,11 +153,23 @@ public class PanelJuego extends JPanel {
         }
     }
 
+    /**
+     * Obtiene el sprite correspondiente a un asteroide.
+     *
+     * @param asteroide el asteroide para el cual obtener el sprite
+     * @return la imagen del asteroide
+     */
     private Image obtenerSpriteAsteroide(Asteroide asteroide){
             int indice = Math.abs(System.identityHashCode(asteroide)) % spritesAsteroide.length;
             return spritesAsteroide[indice];
         }
 
+        /**
+         * Obtiene el sprite correspondiente a un ítem espacial.
+         *
+         * @param tipo el tipo de ítem
+         * @return la imagen del ítem, o null si no se reconoce el tipo
+         */
         private Image obtenerSpriteItem(String tipo){
            if(ItemEspacial.TIPO_PUNTOS.equals(tipo)) {
                return spritePunto;
@@ -132,6 +184,11 @@ public class PanelJuego extends JPanel {
         }
 
 
+    /**
+     * Dibuja el HUD (heads-up display) con la información del juego.
+     *
+     * @param g el contexto gráfico 2D
+     */
     private void dibujarHUD(Graphics2D g){
         g.setColor(new Color(0, 0, 0, 170));
         g.fillRect(0, 0, getWidth(), 40);
