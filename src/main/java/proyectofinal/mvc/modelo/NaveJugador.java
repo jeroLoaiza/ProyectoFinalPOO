@@ -36,12 +36,24 @@ public class NaveJugador extends EntidadEspacial {
         return vidas;
     }
 
+    public void setVidas(int vidas) {
+        this.vidas = vidas;
+    }
+
+    public void perderVida(int cantidad) {
+        this.vidas = Math.max(0, this.vidas - cantidad);
+    }
+
     public int getPuntaje() {
         return puntaje;
     }
 
     public boolean tieneSuperpoder() {
         return superpoder;
+    }
+
+    public void desactivarPoder(){
+        this.superpoder = false;
     }
 
     public String getNombre() {
