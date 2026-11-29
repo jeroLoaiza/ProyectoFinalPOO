@@ -18,23 +18,79 @@ import java.util.Iterator;
 import java.util.List;
 import javax.swing.Timer;
 
-
+/**
+ * Controlador principal del juego espacial bajo el patron Modelo-Vista-Controlador (MVC).
+ * Se encarga de coordinar el bucle principal de juego, la generacion aleatoria de entidades
+ * (enemigos e items), la deteccion y resolucion de colisiones, la gestion del tiempo,
+ * la entrada por teclado del usuario y los efectos de sonido.
+ *
+ * @author Esteban Murillo
+ * @version 1.0
+ */
 public class ControladorJuego implements KeyListener, ActionListener {
 
+    /**
+     * Modelo que representa la nave del jugador.
+     */
     private NaveJugador jugador;
+
+    /**
+     * Vista correspondiente al lienzo o panel donde se dibuja el juego.
+     */
     private PanelJuego panel;
+
+    /**
+     * Temporizador del ciclo principal de actualizacion y renderizado (aprox. 60 FPS).
+     */
     private Timer timer;
+
+    /**
+     * Temporizador encargado de spawnear o generar entidades aleatorias periodicamente.
+     */
     private Timer timerGenerador;
+
+    /**
+     * Temporizador encargado de contabilizar los segundos transcurridos de partida.
+     */
     private Timer timerSegundos;
+
+    /**
+     * Temporizador que controla la duracion temporal del superpoder de la nave.
+     */
     private Timer timerSuperpoder;
 
+    /**
+     * Coleccion de entidades espaciales activas en pantalla (enemigos e items).
+     */
     private List<EntidadEspacial> entidades = new ArrayList<>();
+
+    /**
+     * Instancia del reproductor de sonido para efectos de audio y musica ambiental.
+     */
     private ReproductorSonido sonido = new ReproductorSonido();
+
+    /**
+     * Contador de tiempo en segundos de la partida en curso.
+     */
     private int tiempoSegundos = 0;
+
+    /**
+     * Indica si la partida ha finalizado (por ejemplo, al agotarse las vidas del jugador).
+     */
     private boolean partidaTerminada = false;
 
+    /**
+     * Indicadores de estado de pulsacion de teclas de direccion (arriba, abajo, izquierda, derecha).
+     */
     private boolean arriba, abajo, izquierda, derecha;
 
+    /**
+     * Constructor del controlador de juego.
+     * Asocia el modelo del jugador y la vista del panel, registrando los listeners y temporizadores.
+     *
+     * @param jugador Instancia de la nave del jugador.
+     * @param panel Panel visual en el que se renderiza la partida.
+     */
     public ControladorJuego(NaveJugador jugador, PanelJuego panel){
         this.jugador = jugador;
         this.panel = panel;
@@ -55,6 +111,11 @@ public class ControladorJuego implements KeyListener, ActionListener {
             }
         });
     }
+
+    /**
+     * Inicia una nueva partida restableciendo las variables de estado, temporizadores,
+     * entidades activas y reproduciendo la musica de fondo.
+     */
     public void iniciar(){
         partidaTerminada = false;
         tiempoSegundos = 0;
@@ -69,6 +130,13 @@ public class ControladorJuego implements KeyListener, ActionListener {
         sonido.reproducir("/sonido/juego.wav", true);
     }
 
+    /**
+     * Metodo invocado en cada ciclo del temporizador principal.
+     * Actualiza el movimiento del jugador, el desplazamiento de las entidades,
+     * evalua colisiones y redibuja la vista.
+     *
+     * @param e Evento de accion originado por el temporizador.
+     */
     @Override
     public void actionPerformed(ActionEvent e){
         if (partidaTerminada){
@@ -80,6 +148,10 @@ public class ControladorJuego implements KeyListener, ActionListener {
         panel.repaint();
     }
 
+    /**
+     * Actualiza la posicion de la nave del jugador con base en las teclas actualmente presionadas,
+     * restringiendo su desplazamiento a los bordes de la pantalla.
+     */
     private void actualizarMovimiento(){
         int velocidad = 6;
         int x = jugador.getX();
@@ -102,6 +174,10 @@ public class ControladorJuego implements KeyListener, ActionListener {
         jugador.setY(y);
     }
 
+    /**
+     * Genera de forma pseudoaleatoria una nueva entidad (Asteroide, NavePirata o ItemEspacial)
+     * en la parte superior del area de juego con probabilidades especificas.
+     */
     private void generarEntidadAleatoria(){
         int anchoPanel = panel.getWidth() > 0 ? panel.getWidth() : 800;
         int x = (int) (Math.random() * Math.max(1, anchoPanel - 50));
@@ -125,6 +201,10 @@ public class ControladorJuego implements KeyListener, ActionListener {
         }
     }
 
+    /**
+     * Desplaza cada entidad presente en pantalla, elimina aquellas que hayan salido
+     * de los limites y comprueba intersecciones de colision con la nave del jugador.
+     */
     private void actualizarEntidadesYColisiones(){
         if ( jugador == null || jugador.getBounds() == null) {
             return;
@@ -159,6 +239,12 @@ public class ControladorJuego implements KeyListener, ActionListener {
         panel.setTiempoSegundos(tiempoSegundos);
     }
 
+    /**
+     * Aplica el beneficio otorgado por un item recolectado por el jugador (puntos, vida o superpoder)
+     * y ejecuta el sonido correspondiente.
+     *
+     * @param item El item espacial recolectado.
+     */
     private void aplicarEfectoItem(ItemEspacial item) {
         String tipo = item.getTipo();
         if (ItemEspacial.TIPO_PUNTOS.equals(tipo)) {
@@ -175,6 +261,13 @@ public class ControladorJuego implements KeyListener, ActionListener {
         }
     }
 
+    /**
+     * Procesa la colision entre la nave del jugador y un enemigo.
+     * Si el jugador tiene superpoder activo, destruye al enemigo y suma puntos;
+     * de lo contrario, reduce vidas y finaliza la partida si las vidas llegan a cero.
+     *
+     * @param enemigo El enemigo con el que ha colisionado el jugador.
+     */
     private void aplicarColisionEnemigo(Enemigo enemigo) {
         if (jugador.tieneSuperpoder()) {
             jugador.sumarPuntaje(100);
@@ -189,6 +282,11 @@ public class ControladorJuego implements KeyListener, ActionListener {
         }
     }
 
+    /**
+     * Activa el modo de superpoder en la nave del jugador durante un periodo determinado de tiempo.
+     *
+     * @param duracionMs Duracion del superpoder en milisegundos.
+     */
     private void activarSuperpoderTemporal(int duracionMs) {
         jugador.activarPoder();
         if (timerSuperpoder != null && timerSuperpoder.isRunning()) {
@@ -202,6 +300,10 @@ public class ControladorJuego implements KeyListener, ActionListener {
         timerSuperpoder.start();
     }
 
+    /**
+     * Da por concluida la partida, detiene todos los temporizadores activos y reproduce
+     * el sonido de fin de juego ("game over").
+     */
     public void finalizarPartida() {
         partidaTerminada = true;
         timer.stop();
@@ -214,6 +316,11 @@ public class ControladorJuego implements KeyListener, ActionListener {
         sonido.reproducir("/sonido/gameover.wav", false);
     }
 
+    /**
+     * Maneja el evento de pulsacion de teclas para activar la direccion correspondiente (WASD o flechas).
+     *
+     * @param e Evento de teclado generado al pulsar una tecla.
+     */
     @Override
     public void keyPressed(KeyEvent e){
         switch(e.getKeyCode()){
@@ -224,6 +331,11 @@ public class ControladorJuego implements KeyListener, ActionListener {
         }
     }
 
+    /**
+     * Maneja el evento de liberacion de teclas para desactivar la direccion correspondiente (WASD o flechas).
+     *
+     * @param e Evento de teclado generado al soltar una tecla.
+     */
     @Override
     public void keyReleased(KeyEvent e){
         switch(e.getKeyCode()){
@@ -234,6 +346,11 @@ public class ControladorJuego implements KeyListener, ActionListener {
         }
     }
 
+    /**
+     * Invocado cuando se ha escrito un caracter con el teclado (no implementado).
+     *
+     * @param e Evento de tipeo de tecla.
+     */
     @Override
     public void keyTyped(KeyEvent e){
     }
