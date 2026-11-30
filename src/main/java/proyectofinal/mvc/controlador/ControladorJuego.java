@@ -25,7 +25,7 @@ import javax.swing.Timer;
  * la entrada por teclado del usuario y los efectos de sonido.
  *
  * @author Esteban Murillo
- * @version 1.0
+ * @version 1.1
  */
 public class ControladorJuego implements KeyListener, ActionListener {
 
@@ -127,7 +127,7 @@ public class ControladorJuego implements KeyListener, ActionListener {
         timerGenerador.start();
         timerSegundos.start();
 
-        sonido.reproducir("/sonido/juego.wav", true);
+        sonido.reproducir("/juego.wav", true);
     }
 
     /**
@@ -249,15 +249,15 @@ public class ControladorJuego implements KeyListener, ActionListener {
         String tipo = item.getTipo();
         if (ItemEspacial.TIPO_PUNTOS.equals(tipo)) {
             jugador.sumarPuntaje(item.getValor());
-            sonido.reproducir("/sonido/punto.wav", false);
+            sonido.reproducir("/punto.wav", false);
         } else if (ItemEspacial.TIPO_VIDA.equals(tipo)) {
             if (jugador.getVidas() < 3) {
                 jugador.recuperarVida();
             }
-            sonido.reproducir("/sonido/vida.wav", false);
+            sonido.reproducir("/vida.wav", false);
         } else if (ItemEspacial.TIPO_PODER.equals(tipo)) {
             activarSuperpoderTemporal(item.getValor() * 1000);
-            sonido.reproducir("/sonido/poder.wav", false);
+            sonido.reproducir("/poder.wav", false);
         }
     }
 
@@ -271,10 +271,10 @@ public class ControladorJuego implements KeyListener, ActionListener {
     private void aplicarColisionEnemigo(Enemigo enemigo) {
         if (jugador.tieneSuperpoder()) {
             jugador.sumarPuntaje(100);
-            sonido.reproducir("/sonido/punto.wav", false);
+            sonido.reproducir("/punto.wav", false);
         } else {
             jugador.setVidas(jugador.getVidas() - enemigo.getImpacto());
-            sonido.reproducir("/sonido/colision.wav", false);
+            sonido.reproducir("/colision.wav", false);
 
             if (jugador.getVidas() <= 0) {
                 finalizarPartida();
@@ -313,7 +313,7 @@ public class ControladorJuego implements KeyListener, ActionListener {
             timerSuperpoder.stop();
         }
         sonido.detenerTodo();
-        sonido.reproducir("/sonido/gameover.wav", false);
+        sonido.reproducir("/gameover.wav", false);
     }
 
     /**
