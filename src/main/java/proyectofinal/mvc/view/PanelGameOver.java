@@ -7,7 +7,6 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
-import java.util.concurrent.locks.ReentrantLock;
 
 public class PanelGameOver extends JPanel {
 
@@ -51,9 +50,9 @@ public class PanelGameOver extends JPanel {
         tablaTop3.setFont(new Font("Arial", Font.PLAIN, 16));
         tablaTop3.setEnabled(false);
 
-        JScrollBar scrollBar = new JScrollBar(tablaTop3);
-        scrollBar.setBounds(200, 240, 600, 160);
-        add(scrollBar);
+        JScrollPane scrollPane = new JScrollPane(tablaTop3);
+        scrollPane.setBounds(200, 240, 600, 160);
+        add(scrollPane);
 
         btbReiniciar = new JButton("VOLVER A JUGAR");
         btbReiniciar.setBounds(350, 500, 300, 50);
@@ -69,8 +68,8 @@ public class PanelGameOver extends JPanel {
 
         lblResumenPartida.setText(
                 "Piloto: " + nombreJugador +
-                "  |  Puntaje: " + puntajeFinal +
-                "  |  Tiempo: " + tiempoSobrevivido + "s"
+                        "  |  Puntaje: " + puntajeFinal +
+                        "  |  Tiempo: " + tiempoSobrevivido + "s"
         );
 
         RegistroJugador nuevoRegistro = new RegistroJugador(nombreJugador, puntajeFinal, tiempoSobrevivido);
@@ -79,9 +78,9 @@ public class PanelGameOver extends JPanel {
         modeloTabla.setRowCount(0);
         List<RegistroJugador> top3 = gestorRanking.obtenerTop3();
 
-        for(int i = 0; i < top3.size(); i+++){
+        for (int i = 0; i < top3.size(); i++) {
             RegistroJugador r = top3.get(i);
-            Object[] fila = { (i + 1), r.getNombre(), r.getPuntaje(), r.getTiempoSegundos() };
+            Object[] fila = {(i + 1), r.getNombre(), r.getPuntaje(), r.getTiempoSegundos()};
             modeloTabla.addRow(fila);
         }
     }
