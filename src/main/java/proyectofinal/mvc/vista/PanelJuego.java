@@ -2,7 +2,7 @@
  * Panel de juego que maneja la visualización y dibujo de todos los elementos del juego.
  * Controles de renderizado, HUD y gestión de sprites.
  *
- * @version 1.0
+ * @version 1.1
  * @author Kevin Kacen Ng
  */
 package proyectofinal.mvc.vista;
@@ -24,13 +24,14 @@ public class PanelJuego extends JPanel {
     private List<EntidadEspacial> entidades;
     private int tiempoSegundos;
 
-    private Image spriteNaveJugador1;
+    private Image spriteNaveJugador;
     private Image spriteNaveJugadorPoder;
     private Image[] spritesAsteroide = new Image[3];
     private Image spriteNavePirata;
     private Image spritePunto;
     private Image spriteVida;
     private Image spritePoder;
+    private Image fondoAnimado;
 
     /**
      * Constructor del panel de juego.
@@ -67,20 +68,25 @@ public class PanelJuego extends JPanel {
      */
     private void cargarImagenes(){
         try{
-            spriteNaveJugador1 = ImageIO.read(getClass().getResource("/imagenes/nave.png"));
-            spriteNaveJugadorPoder = ImageIO.read(getClass().getResource("/imagenes/navepoder.png"));
+            spriteNaveJugador = ImageIO.read(getClass().getResource("/nave.png"));
+            spriteNaveJugadorPoder = ImageIO.read(getClass().getResource("/navepoder.png"));
 
-            spritesAsteroide[0] = ImageIO.read(getClass().getResource("/imagenes/asteroide1.png"));
-            spritesAsteroide[1] = ImageIO.read(getClass().getResource("/imagenes/asteroide2.png"));
-            spritesAsteroide[2] = ImageIO.read(getClass().getResource("/imagenes/asteroide3.png"));
+            spritesAsteroide[0] = ImageIO.read(getClass().getResource("/asteroide1.png"));
+            spritesAsteroide[1] = ImageIO.read(getClass().getResource("/asteroide2.png"));
+            spritesAsteroide[2] = ImageIO.read(getClass().getResource("/asteroide3.png"));
 
-            spriteNavePirata = ImageIO.read(getClass().getResource("/imagenes/navepirata.png"));
-            spritePunto = ImageIO.read(getClass().getResource("/imagenes/punto.png"));
-            spriteVida = ImageIO.read(getClass().getResource("/imagenes/vida.png"));
-            spritePoder = ImageIO.read(getClass().getResource("/imagenes/poder.png"));
+            spriteNavePirata = ImageIO.read(getClass().getResource("/navepirata.png"));
+            spritePunto = ImageIO.read(getClass().getResource("/punto.png"));
+            spriteVida = ImageIO.read(getClass().getResource("/vida.png"));
+            spritePoder = ImageIO.read(getClass().getResource("/poder.png"));
+
+            java.net.URL urlFondo = getClass().getResource("/fondo.gif");
+            if (urlFondo != null) {
+                fondoAnimado = new ImageIcon(urlFondo).getImage();
+            }
 
         }catch (IOException | IllegalArgumentException e){
-            System.err.println("Error al cargar la imagene de la nave");
+            System.err.println("Error al cargar la imagen de la nave");
             e.printStackTrace();
         }
     }
@@ -93,6 +99,11 @@ public class PanelJuego extends JPanel {
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
+
+        if (fondoAnimado != null) {
+            g.drawImage(fondoAnimado, 0, 0, getWidth(), getHeight(), this);
+        }
+
         Graphics2D g2d = (Graphics2D) g;
         if(jugador != null) {
             dibujarJugador(g2d);
@@ -111,13 +122,13 @@ public class PanelJuego extends JPanel {
     private void dibujarJugador(Graphics2D g){
         int x = jugador.getX();
         int y = jugador.getY();
-        int ancho = jugador.getBounds().width;
-        int alto = jugador.getBounds().height;
+        int ancho = jugador.getBounds().width ;
+        int alto = jugador.getBounds().height ;
         if(jugador.tieneSuperpoder() && spriteNaveJugadorPoder != null){
             int margenAura = 12;
             g.drawImage(spriteNaveJugadorPoder, x - margenAura / 2,y - margenAura / 2, ancho + margenAura, alto + margenAura, this );
-        }else if(spriteNaveJugador1 != null){
-            g.drawImage(spriteNaveJugador1, x, y, ancho, alto, this);
+        }else if(spriteNaveJugador != null){
+            g.drawImage(spriteNaveJugador, x, y, ancho, alto, this);
         }
     }
 
@@ -133,8 +144,8 @@ public class PanelJuego extends JPanel {
             }
             int x = entidad.getX();
             int y = entidad.getY();
-            int ancho = entidad.getBounds().width;
-            int alto = entidad.getBounds().height;
+            int ancho = entidad.getBounds().width ;
+            int alto = entidad.getBounds().height ;
 
             if(entidad instanceof Asteroide){
               Image sprite = obtenerSpriteAsteroide((Asteroide) entidad);
