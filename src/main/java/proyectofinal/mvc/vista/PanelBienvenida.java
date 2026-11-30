@@ -22,6 +22,7 @@ public class PanelBienvenida extends JPanel {
         lblTitulo.setBounds(100, 60, 800, 50);
         add(lblTitulo);
 
+
         JLabel lblIntegrantes = new JLabel("Desarrollado por: Jeronimo Loaiza Ospina, Esteban Murillo, Kevin Kacen - Programacion Orientada a Objetos", SwingConstants.CENTER);
         lblIntegrantes.setForeground(Color.WHITE);
         lblIntegrantes.setBounds(100, 130, 800, 40);
@@ -31,16 +32,27 @@ public class PanelBienvenida extends JPanel {
         lblPedirNombre.setFont(new Font("Arial", Font.BOLD, 18));
         lblPedirNombre.setForeground(Color.WHITE);
         lblPedirNombre.setBounds(300, 350, 400, 30);
-        add(lblIntegrantes);
+        add(lblPedirNombre);
+
+        txtNombreJuegador = new JTextField();
+        txtNombreJuegador.setBounds(300, 380, 400, 30);
+        add(txtNombreJuegador);
 
         btnIniciar = new JButton("INICIAR MISIÓN");
         btnIniciar.setBounds(350, 460, 300, 45);
+        btnIniciar.addActionListener(e -> ventana.mostrarPantalla(VentanaPrincipal.PANTALLA_JUEGO));
         add(btnIniciar);
 
         btnInstrucciones = new JButton("INSTRUCCIONES");
         btnInstrucciones.setBounds(350, 520, 300, 45);
         btnInstrucciones.addActionListener(e -> ventana.mostrarPantalla(VentanaPrincipal.PANTALLA_INSTRUCCIONES));
         add(btnInstrucciones);
+    }
+
+    // ... dentro de PanelBienvenida ...
+
+    public void setAccionIniciar(Runnable accionIniciar) {
+        btnIniciar.addActionListener(e -> accionIniciar.run());
     }
 
     public JButton getBtnIniciar() {

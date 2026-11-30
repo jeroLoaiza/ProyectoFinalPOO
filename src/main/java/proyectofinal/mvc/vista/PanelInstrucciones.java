@@ -20,10 +20,10 @@ public class PanelInstrucciones extends JPanel {
         add(lblTitulo);
 
         String textoReglas = "<html><ddiv style='text-align: center;'>" +
-                "CONTROLES: Usa las flechas IZQUIERDA Y DERECHA para mover tu nave.<br><br>" +
+                "CONTROLES: Usa las flechas IZQUIERDA , DERECHA , ARRIBA Y ABAJO o w,a,s,d para mover tu nave.<br><br>" +
                 "PELIGROS: Esquiva los asteroides y las naves piratas.<br><br>" +
                 "RECURSOS: Recoge estrellas para sumas puntos, corazones para recuperar tu vidas.<br><br>" +
-                "y  núcleos de energia para activarr el SUPERPODER temporal" +
+                "y  núcleos de energia para activar el SUPERPODER temporal" +
                 "</div></html>";
 
         JLabel lblReglas = new JLabel(textoReglas, SwingConstants.CENTER);

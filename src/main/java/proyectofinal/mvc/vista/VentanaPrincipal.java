@@ -1,5 +1,8 @@
 package proyectofinal.mvc.vista;
 
+import proyectofinal.mvc.controlador.ControladorJuego;
+import proyectofinal.mvc.modelo.NaveJugador;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -19,6 +22,7 @@ public class VentanaPrincipal extends JFrame {
     private PanelInstrucciones panelInstrucciones;
     private PanelJuego panelJuego;
     private PanelGameOver panelGameOver;
+    private ControladorJuego controladorJuego;
 
     public VentanaPrincipal() {
         setTitle("StarRunner: Escape de la nebulosa");
@@ -41,7 +45,28 @@ public class VentanaPrincipal extends JFrame {
         contenedorPrincipal.add(panelGameOver, PANTALLA_GAME_OVER);
 
         this.add(contenedorPrincipal);
+        configurarAcciones();
         mostrarPantalla(PANTALLA_BIENVENIDA);
+    }
+
+    private void configurarAcciones() {
+        panelBienvenida.setAccionIniciar(() -> {
+            String nombreJugador = panelBienvenida.getNombreJugador();
+            if (nombreJugador.isEmpty()) {
+                nombreJugador = "Piloto Anónimo";
+            }
+            NaveJugador naveJugador = new NaveJugador(ANCHO_VENTANA / 2 - 30, ALTO_VENTANA - 100,60,60,6, nombreJugador);
+            panelJuego.setJugador(naveJugador);
+
+            if(controladorJuego != null) {
+                controladorJuego.finalizarPartida();
+            }
+            controladorJuego = new ControladorJuego(naveJugador , panelJuego);
+
+            mostrarPantalla(PANTALLA_JUEGO);
+                    panelJuego.requestFocusInWindow();
+            controladorJuego.iniciar();
+        });
     }
 
     public void mostrarPantalla(String nombrePantalla) {

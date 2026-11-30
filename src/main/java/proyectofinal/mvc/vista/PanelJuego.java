@@ -194,6 +194,9 @@ public class PanelJuego extends JPanel {
            return null;
         }
 
+    public void setJugador(NaveJugador jugador) {
+        this.jugador = jugador;
+    }
 
     /**
      * Dibuja el HUD (heads-up display) con la información del juego.
