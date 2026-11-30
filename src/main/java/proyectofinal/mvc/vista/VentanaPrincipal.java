@@ -32,7 +32,7 @@ public class VentanaPrincipal extends JFrame {
 
         panelBienvenida = new PanelBienvenida(this);
         panelInstrucciones = new PanelInstrucciones(this);
-        panelJuego = new PanelJuego(this);
+        panelJuego = new PanelJuego(null);
         panelGameOver = new PanelGameOver(this);
 
         contenedorPrincipal.add(panelBienvenida, PANTALLA_BIENVENIDA);
