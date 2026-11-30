@@ -10,9 +10,26 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Gestiona el almacenamiento y lectura del historial de puntuaciones de los jugadores.
+ * Permite persistir los registros de partidas en un archivo de texto plano y obtener
+ * la clasificacion de los mejores puntajes (Top 3).
+ *
+ * @author Jeronimo Loaiza
+ * @version 1.0
+ */
 public class GestorRanking {
+
+    /**
+     * Nombre y ruta del archivo de texto plano donde se almacena el historial de jugadores.
+     */
     private static final String RUTA_ARRCHIVO = "historial_jugadores.txt";
 
+    /**
+     * Guarda un nuevo registro de jugador al final del archivo de historial.
+     *
+     * @param registro Objeto {@link RegistroJugador} con la informacion de la partida a guardar.
+     */
     public void guardarRegistro(RegistroJugador registro) {
         try (PrintWriter out = new PrintWriter(new FileWriter(RUTA_ARRCHIVO, true))) {
             out.println(registro.toString());
@@ -21,6 +38,12 @@ public class GestorRanking {
         }
     }
 
+    /**
+     * Lee y procesa todas las lineas del archivo de historial, convirtiendolas en una lista de registros.
+     * Si el archivo no existe, retorna una lista vacia.
+     *
+     * @return Lista de objetos {@link RegistroJugador} leidos desde el archivo.
+     */
     public List<RegistroJugador> leerHistorial() {
         List<RegistroJugador> lista = new ArrayList<>();
         File archivo = new File(RUTA_ARRCHIVO);
@@ -48,6 +71,11 @@ public class GestorRanking {
         return lista;
     }
 
+    /**
+     * Obtiene los tres mejores registros de partidas ordenados de mayor a menor puntaje.
+     *
+     * @return Lista con los hasta 3 mejores {@link RegistroJugador}.
+     */
     public List<RegistroJugador> obtenerTop3() {
         List<RegistroJugador> todos = leerHistorial();
         Collections.sort(todos);
