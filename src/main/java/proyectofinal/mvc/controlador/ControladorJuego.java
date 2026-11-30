@@ -7,6 +7,7 @@ import proyectofinal.mvc.modelo.ItemEspacial;
 import proyectofinal.mvc.modelo.NaveJugador;
 import proyectofinal.mvc.modelo.NavePirata;
 import proyectofinal.mvc.vista.PanelJuego;
+import proyectofinal.mvc.vista.VentanaPrincipal;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -39,6 +40,7 @@ public class ControladorJuego implements KeyListener, ActionListener {
      */
     private PanelJuego panel;
 
+    private VentanaPrincipal ventana;
     /**
      * Temporizador del ciclo principal de actualizacion y renderizado (aprox. 60 FPS).
      */
@@ -91,9 +93,10 @@ public class ControladorJuego implements KeyListener, ActionListener {
      * @param jugador Instancia de la nave del jugador.
      * @param panel Panel visual en el que se renderiza la partida.
      */
-    public ControladorJuego(NaveJugador jugador, PanelJuego panel){
+    public ControladorJuego(NaveJugador jugador, PanelJuego panel, VentanaPrincipal ventana){
         this.jugador = jugador;
         this.panel = panel;
+        this.ventana = ventana;
 
         this.panel.addKeyListener(this);
         this.timer = new Timer(16, this);
@@ -179,7 +182,7 @@ public class ControladorJuego implements KeyListener, ActionListener {
      * en la parte superior del area de juego con probabilidades especificas.
      */
     private void generarEntidadAleatoria(){
-        int anchoPanel = panel.getWidth() > 0 ? panel.getWidth() : 800;
+        int anchoPanel = panel.getWidth() > 0 ? panel.getWidth() : 500;
         int x = (int) (Math.random() * Math.max(1, anchoPanel - 50));
         int y = -40;
         double probabilidad = Math.random();
@@ -276,8 +279,12 @@ public class ControladorJuego implements KeyListener, ActionListener {
             jugador.setVidas(jugador.getVidas() - enemigo.getImpacto());
             sonido.reproducir("/colision.wav", false);
 
-            if (jugador.getVidas() <= 0) {
+            if (jugador.getVidas() <= 0 && !partidaTerminada) {
                 finalizarPartida();
+                if(ventana != null){
+                    ventana.getPanelGameOver().mostrarResultados(jugador.getNombre(), jugador.getPuntaje(),tiempoSegundos );
+                    ventana.mostrarPantalla(VentanaPrincipal.PANTALLA_GAME_OVER);
+                }
             }
         }
     }

@@ -26,21 +26,21 @@ public class PanelGameOver extends JPanel {
         setLayout(null);
 
         JLabel lblTitulo = new JLabel("MISIÓN FALLIDA - GAME OVER", SwingConstants.CENTER);
-        lblTitulo.setFont(new Font("Arial", Font.BOLD, 36));
+        lblTitulo.setFont(new Font("Arial", Font.BOLD, 24));
         lblTitulo.setForeground(Color.RED);
-        lblTitulo.setBounds(100, 40, 800, 50);
+        lblTitulo.setBounds(20, 40, 460, 50);
         add(lblTitulo);
 
         lblResumenPartida = new JLabel("PILOTO: --- | Puntaje: 0 | Tiempo 0s", SwingConstants.CENTER);
-        lblResumenPartida.setFont(new Font("Arial", Font.BOLD, 20));
+        lblResumenPartida.setFont(new Font("Arial", Font.BOLD, 15));
         lblResumenPartida.setForeground(Color.WHITE);
-        lblResumenPartida.setBounds(100, 110, 800, 40);
+        lblResumenPartida.setBounds(20, 110, 460, 40);
         add(lblResumenPartida);
 
         JLabel lblTituloTabla = new JLabel("TOP 3 MEJORES PILOTOS DE LA GALAXIA", SwingConstants.CENTER);
-        lblTituloTabla.setFont(new Font("Arial", Font.BOLD, 22));
+        lblTituloTabla.setFont(new Font("Arial", Font.BOLD, 18));
         lblTituloTabla.setForeground(Color.YELLOW);
-        lblTituloTabla.setBounds(100, 190, 800, 40);
+        lblTituloTabla.setBounds(20, 190, 460, 40);
         add(lblTituloTabla);
 
         String[] columnas = {"Puesto", "Piloto", "Tiempo (s)"};
@@ -51,11 +51,11 @@ public class PanelGameOver extends JPanel {
         tablaTop3.setEnabled(false);
 
         JScrollPane scrollPane = new JScrollPane(tablaTop3);
-        scrollPane.setBounds(200, 240, 600, 160);
+        scrollPane.setBounds(30, 240, 440, 160);
         add(scrollPane);
 
         btbReiniciar = new JButton("VOLVER A JUGAR");
-        btbReiniciar.setBounds(350, 500, 300, 50);
+        btbReiniciar.setBounds(100, 500, 300, 50);
         add(btbReiniciar);
 
         btbReiniciar.addActionListener(e -> {

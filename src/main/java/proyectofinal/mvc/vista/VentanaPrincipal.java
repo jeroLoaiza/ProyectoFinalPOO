@@ -7,7 +7,7 @@ import javax.swing.*;
 import java.awt.*;
 
 public class VentanaPrincipal extends JFrame {
-    public static final int ANCHO_VENTANA = 1000;
+    public static final int ANCHO_VENTANA = 500;
     public static final int ALTO_VENTANA = 800;
 
     public static final String PANTALLA_BIENVENIDA = "BIENVENIDA";
@@ -61,7 +61,7 @@ public class VentanaPrincipal extends JFrame {
             if(controladorJuego != null) {
                 controladorJuego.finalizarPartida();
             }
-            controladorJuego = new ControladorJuego(naveJugador , panelJuego);
+            controladorJuego = new ControladorJuego(naveJugador , panelJuego, this);
 
             mostrarPantalla(PANTALLA_JUEGO);
                     panelJuego.requestFocusInWindow();
