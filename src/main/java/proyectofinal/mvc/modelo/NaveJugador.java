@@ -33,43 +33,45 @@ public class NaveJugador extends EntidadEspacial {
 
     /**
      * Mueve la nave del jugador (implementación vacía en esta clase).
+     * El movimiento se delega a métodos específicos ({@link #moverIzq()}, {@link #moverDer()})
+     * y al controlador para mayor control.
      */
     @Override
-    public void mover(){
+    public void mover() {
     }
 
     /**
-     * Mueve la nave hacia la izquierda.
+     * Mueve la nave hacia la izquierda restando la velocidad a la coordenada X.
      */
-    public void moverIzq(){
+    public void moverIzq() {
         this.x -= this.velocidad;
     }
 
     /**
-     * Mueve la nave hacia la derecha.
+     * Mueve la nave hacia la derecha sumando la velocidad a la coordenada X.
      */
-    public void moverDer(){
+    public void moverDer() {
         this.x += this.velocidad;
     }
 
     /**
-     * Activa el superpoder de la nave.
+     * Activa el superpoder de la nave, otorgando invulnerabilidad temporal.
      */
-    public void activarPoder(){
+    public void activarPoder() {
         this.superpoder = true;
     }
 
     /**
-     * Recupera una vida del jugador.
+     * Recupera una vida del jugador, incrementando el contador en uno.
      */
-    public void recuperarVida(){
+    public void recuperarVida() {
         this.vidas++;
     }
 
     /**
-     * Obtiene la cantidad de vidas del jugador.
+     * Obtiene la cantidad de vidas restantes del jugador.
      *
-     * @return el número de vidas
+     * @return el número de vidas actuales
      */
     public int getVidas() {
         return vidas;
@@ -85,7 +87,7 @@ public class NaveJugador extends EntidadEspacial {
     }
 
     /**
-     * Hace que el jugador pierda vidas.
+     * Reduce las vidas del jugador en la cantidad especificada, sin permitir valores negativos.
      *
      * @param cantidad la cantidad de vidas a perder
      */
@@ -94,9 +96,9 @@ public class NaveJugador extends EntidadEspacial {
     }
 
     /**
-     * Obtiene el puntaje actual del jugador.
+     * Obtiene el puntaje actual acumulado por el jugador.
      *
-     * @return el puntaje
+     * @return el puntaje total
      */
     public int getPuntaje() {
         return puntaje;
@@ -105,16 +107,16 @@ public class NaveJugador extends EntidadEspacial {
     /**
      * Verifica si el jugador tiene el superpoder activado.
      *
-     * @return true si tiene superpoder, false otherwise
+     * @return {@code true} si tiene superpoder activo, {@code false} en caso contrario
      */
     public boolean tieneSuperpoder() {
         return superpoder;
     }
 
     /**
-     * Desactiva el superpoder del jugador.
+     * Desactiva el superpoder del jugador, retirando la invulnerabilidad.
      */
-    public void desactivarPoder(){
+    public void desactivarPoder() {
         this.superpoder = false;
     }
 
@@ -128,10 +130,11 @@ public class NaveJugador extends EntidadEspacial {
     }
 
     /**
-     * Suma puntos al puntaje del jugador.
+     * Suma puntos al puntaje total del jugador.
      *
      * @param puntos la cantidad de puntos a sumar
      */
-    public void sumarPuntaje(int puntos){
-        this.puntaje += puntos;    }
+    public void sumarPuntaje(int puntos) {
+        this.puntaje += puntos;
+    }
 }
