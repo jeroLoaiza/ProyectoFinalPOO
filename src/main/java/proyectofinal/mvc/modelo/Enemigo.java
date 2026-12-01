@@ -5,7 +5,7 @@ package proyectofinal.mvc.modelo;
  * Define las caracteristicas comunes de los enemigos, tales como sus puntos de vida
  * y la cantidad de impacto o dano que provocan al colisionar.
  *
- * @author Esteban Murillo
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  * @version 1.0
  */
 public abstract class Enemigo extends EntidadEspacial {

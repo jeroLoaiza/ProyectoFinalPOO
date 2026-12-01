@@ -4,7 +4,7 @@ package proyectofinal.mvc.modelo;
  * Representa un asteroide dentro del juego espacial.
  * Los asteroides son enemigos que descienden en linea recta vertical a lo largo de la pantalla.
  *
- * @author Esteban Murillo
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  * @version 1.0
  */
 public class Asteroide extends Enemigo {

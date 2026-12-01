@@ -5,7 +5,7 @@ package proyectofinal.mvc.modelo;
  * Se desplaza tanto hacia abajo como en zigzag horizontal, rebotando en los bordes
  * de la pantalla.
  *
- * @author Esteban Murillo
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  * @version 1.0
  */
 public class NavePirata extends Enemigo {

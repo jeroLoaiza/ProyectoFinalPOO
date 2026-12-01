@@ -1,12 +1,32 @@
+/**
+ * Panel que muestra las instrucciones de juego con la descripción de controles
+ * y objetivos de la misión.
+ *
+ * @version 1.0
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ */
 package proyectofinal.mvc.vista;
 
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Panel que muestra las instrucciones de juego con la descripción de controles
+ * y objetivos de la misión.
+ *
+ * @version 1.0
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ */
 public class PanelInstrucciones extends JPanel {
     private VentanaPrincipal ventana;
     private JButton btnVolver;
 
+    /**
+     * Constructor del panel de instrucciones. Inicializa la etiqueta con las reglas
+     * del juego y el botón para volver al inicio.
+     *
+     * @param ventana Referencia a la ventana principal que controla el cambio de pantallas.
+     */
     public PanelInstrucciones(VentanaPrincipal ventana) {
         this.ventana = ventana;
 

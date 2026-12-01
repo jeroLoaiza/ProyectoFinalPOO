@@ -15,7 +15,7 @@ import java.util.List;
  * Permite persistir los registros de partidas en un archivo de texto plano y obtener
  * la clasificacion de los mejores puntajes (Top 3).
  *
- * @author Jeronimo Loaiza
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  * @version 1.0
  */
 public class GestorRanking {

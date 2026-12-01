@@ -5,7 +5,7 @@ package proyectofinal.mvc.modelo;
  * Almacena el nombre del jugador, el puntaje obtenido y el tiempo total sobrevivido en segundos.
  * Implementa {@link Comparable} para permitir el ordenamiento descendente segun el puntaje.
  *
- * @author Jeronimo Loaiza
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  * @version 1.0
  */
 public class RegistroJugador implements Comparable<RegistroJugador> {
