@@ -1,5 +1,7 @@
 package proyectofinal.mvc.controlador;
 
+import com.studiohartman.jamepad.ControllerManager;
+import com.studiohartman.jamepad.ControllerState;
 import proyectofinal.mvc.modelo.Asteroide;
 import proyectofinal.mvc.modelo.Enemigo;
 import proyectofinal.mvc.modelo.EntidadEspacial;
@@ -17,7 +19,6 @@ import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import javax.swing.Timer;
 
 /**
  * Controlador principal del juego espacial bajo el patron Modelo-Vista-Controlador (MVC).
@@ -44,8 +45,9 @@ public class ControladorJuego implements KeyListener, ActionListener {
     private int bonoVelocidad = 0;
     private boolean partidaTerminada = false;
     private boolean arriba, abajo, izquierda, derecha;
+    private ControllerManager mandos;
 
-    public ControladorJuego(NaveJugador jugador, PanelJuego panel, VentanaPrincipal ventana){
+    public ControladorJuego(NaveJugador jugador, PanelJuego panel, VentanaPrincipal ventana) {
         this.jugador = jugador;
         this.panel = panel;
         this.ventana = ventana;
@@ -64,19 +66,22 @@ public class ControladorJuego implements KeyListener, ActionListener {
                 tiempoSegundos++;
                 panel.setTiempoSegundos(tiempoSegundos);
             }
-            if(tiempoSegundos % 10 == 0 && bonoVelocidad < 6) {
+            if (tiempoSegundos % 10 == 0 && bonoVelocidad < 6) {
                 bonoVelocidad++;
             }
             int nuevoDelay = Math.max(450, DELAY_GENERADOR_INICIAL - (tiempoSegundos * 12));
             timerGenerador.setDelay(nuevoDelay);
         });
+        this.mandos = new ControllerManager();
+        this.mandos.initSDLGamepad();
+
     }
 
     /**
      * Inicia una nueva partida restableciendo las variables de estado, temporizadores,
      * entidades activas y reproduciendo la musica de fondo.
      */
-    public void iniciar(){
+    public void iniciar() {
         partidaTerminada = false;
         tiempoSegundos = 0;
         bonoVelocidad = 0;
@@ -100,8 +105,8 @@ public class ControladorJuego implements KeyListener, ActionListener {
      * @param e Evento de accion originado por el temporizador.
      */
     @Override
-    public void actionPerformed(ActionEvent e){
-        if (partidaTerminada){
+    public void actionPerformed(ActionEvent e) {
+        if (partidaTerminada) {
             return;
         }
 
@@ -114,26 +119,39 @@ public class ControladorJuego implements KeyListener, ActionListener {
      * Actualiza la posicion de la nave del jugador con base en las teclas actualmente presionadas,
      * restringiendo su desplazamiento a los bordes de la pantalla.
      */
-    private void actualizarMovimiento(){
+    private void actualizarMovimiento() {
         int velocidad = 6 + Math.min(3, bonoVelocidad / 2);
         int x = jugador.getX();
         int y = jugador.getY();
 
-        if (arriba) y-= velocidad;
-        if (abajo) y+= velocidad;
-        if (izquierda) x-= velocidad;
-        if (derecha) x+= velocidad;
+        if (arriba) y -= velocidad;
+        if (abajo) y += velocidad;
+        if (izquierda) x -= velocidad;
+        if (derecha) x += velocidad;
+
+        if (mandos != null) {
+            ControllerState estado = mandos.getState(0);
+            if (estado.isConnected) {
+                float zonaMuerta = 0.25f;
+                if (estado.leftStickY > zonaMuerta || estado.dpadUp) y -= velocidad;
+                if (estado.leftStickY < -zonaMuerta || estado.dpadDown) y += velocidad;
+                if (estado.leftStickX < -zonaMuerta || estado.dpadLeft) x -= velocidad;
+                if (estado.leftStickX > zonaMuerta || estado.dpadRight) x += velocidad;
+
+            }
+        }
 
         int maximoX = panel.getWidth() - jugador.getBounds().width;
         int maximoY = panel.getHeight() - jugador.getBounds().height;
 
-        if(x < 0) x = 0;
-        if(y < 0) y = 0;
-        if(maximoX > 0 && x > maximoX) x = maximoX;
-        if(maximoY > 0 && y > maximoY) y = maximoY;
+        if (x < 0) x = 0;
+        if (y < 0) y = 0;
+        if (maximoX > 0 && x > maximoX) x = maximoX;
+        if (maximoY > 0 && y > maximoY) y = maximoY;
 
         jugador.setX(x);
         jugador.setY(y);
+
     }
 
     /**
@@ -172,8 +190,8 @@ public class ControladorJuego implements KeyListener, ActionListener {
      * Desplaza cada entidad presente en pantalla, elimina aquellas que hayan salido
      * de los limites y comprueba intersecciones de colision con la nave del jugador.
      */
-    private void actualizarEntidadesYColisiones(){
-        if ( jugador == null || jugador.getBounds() == null) {
+    private void actualizarEntidadesYColisiones() {
+        if (jugador == null || jugador.getBounds() == null) {
             return;
         }
 
@@ -245,8 +263,8 @@ public class ControladorJuego implements KeyListener, ActionListener {
 
             if (jugador.getVidas() <= 0 && !partidaTerminada) {
                 finalizarPartida();
-                if(ventana != null){
-                    ventana.getPanelGameOver().mostrarResultados(jugador.getNombre(), jugador.getPuntaje(),tiempoSegundos );
+                if (ventana != null) {
+                    ventana.getPanelGameOver().mostrarResultados(jugador.getNombre(), jugador.getPuntaje(), tiempoSegundos);
                     ventana.mostrarPantalla(VentanaPrincipal.PANTALLA_GAME_OVER);
                 }
             }
@@ -293,8 +311,8 @@ public class ControladorJuego implements KeyListener, ActionListener {
      * @param e Evento de teclado generado al pulsar una tecla.
      */
     @Override
-    public void keyPressed(KeyEvent e){
-        switch(e.getKeyCode()){
+    public void keyPressed(KeyEvent e) {
+        switch (e.getKeyCode()) {
             case KeyEvent.VK_W, KeyEvent.VK_UP -> arriba = true;
             case KeyEvent.VK_S, KeyEvent.VK_DOWN -> abajo = true;
             case KeyEvent.VK_A, KeyEvent.VK_LEFT -> izquierda = true;
@@ -308,8 +326,8 @@ public class ControladorJuego implements KeyListener, ActionListener {
      * @param e Evento de teclado generado al soltar una tecla.
      */
     @Override
-    public void keyReleased(KeyEvent e){
-        switch(e.getKeyCode()){
+    public void keyReleased(KeyEvent e) {
+        switch (e.getKeyCode()) {
             case KeyEvent.VK_W, KeyEvent.VK_UP -> arriba = false;
             case KeyEvent.VK_S, KeyEvent.VK_DOWN -> abajo = false;
             case KeyEvent.VK_A, KeyEvent.VK_LEFT -> izquierda = false;
@@ -323,6 +341,6 @@ public class ControladorJuego implements KeyListener, ActionListener {
      * @param e Evento de tipeo de tecla.
      */
     @Override
-    public void keyTyped(KeyEvent e){
+    public void keyTyped(KeyEvent e) {
     }
 }
