@@ -1,3 +1,10 @@
+/**
+ * Panel que muestra la pantalla de Game Over con el resumen de la partida,
+ * la tabla de los mejores puntajes y botones para reiniciar o salir.
+ *
+ * @version 1.0
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ */
 package proyectofinal.mvc.vista;
 
 import proyectofinal.mvc.modelo.GestorRanking;
@@ -35,6 +42,12 @@ public class PanelGameOver extends JPanel {
     private JButton btnReiniciar;
     private JButton btnSalir;
 
+    /**
+ * Constructor del panel de Game Over. Inicializa todos los componentes visuales:
+ * resumen de la partida, tabla de mejores puntuaciones y botones de acción.
+ *
+ * @param ventana Referencia a la ventana principal para navegar entre pantallas.
+ */
     public PanelGameOver(VentanaPrincipal ventana) {
         this.ventana = ventana;
         this.gestorRanking = new GestorRanking();
@@ -125,6 +138,10 @@ public class PanelGameOver extends JPanel {
         ubicarComponentes();
     }
 
+    /**
+     * Posiciona y dimensiona todos los componentes del panel (resumen, tabla y botones)
+     * de forma proporcional al tamaño actual de la ventana.
+     */
     private void ubicarComponentes() {
         int w = getWidth() > 0 ? getWidth() : 486;
         int h = getHeight() > 0 ? getHeight() : 763;
@@ -140,6 +157,13 @@ public class PanelGameOver extends JPanel {
         btnSalir.setBounds((int) (w * 0.156), (int) (h * 0.876), (int) (w * 0.688), (int) (h * 0.072));
     }
 
+    /**
+     * Crea una etiqueta centrada con fuente monoespaciada, negrita y color especificado.
+     *
+     * @param texto Texto a mostrar en la etiqueta.
+     * @param color Color del texto.
+     * @return La etiqueta JLabel configurada.
+     */
     private JLabel crearEtiqueta(String texto, Color color) {
         JLabel lbl = new JLabel(texto, SwingConstants.CENTER);
         lbl.setFont(new Font("Monospaced", Font.BOLD, 12));
@@ -147,6 +171,14 @@ public class PanelGameOver extends JPanel {
         return lbl;
     }
 
+    /**
+     * Crea un botón con estilo guía: transparente, con texto opcional (solo en modo guía),
+     * alineado a la derecha/arriba, y con borde coloreado si está en modo guía.
+     *
+     * @param etiquetaGuia Texto que se muestra solo si MODO_GUIA es true.
+     * @param colorBorde Color del borde y del texto en modo guía.
+     * @return El botón configurado.
+     */
     private JButton crearBotonGuia(String etiquetaGuia, Color colorBorde) {
         JButton boton = new JButton(MODO_GUIA ? etiquetaGuia : "");
         boton.setFont(new Font("Monospaced", Font.BOLD, 12));
@@ -165,6 +197,10 @@ public class PanelGameOver extends JPanel {
         return boton;
     }
 
+    /**
+     * Carga la imagen de fondo de la pantalla de Game Over desde los recursos.
+     * Intenta primero con la extensión .jpg y luego con .png.
+     */
     private void cargarImagen() {
         try {
             URL url = getClass().getResource("/fondogameover.jpg");
@@ -181,6 +217,11 @@ public class PanelGameOver extends JPanel {
         }
     }
 
+    /**
+     * Dibuja la imagen de fondo de Game Over sobre el contexto gráfico.
+     *
+     * @param g Contexto gráfico en el que se dibuja.
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -189,6 +230,14 @@ public class PanelGameOver extends JPanel {
         }
     }
 
+    /**
+     * Muestra los resultados de la partida finalizada y actualiza la tabla
+     * con las tres mejores puntuaciones del ranking.
+     *
+     * @param nombreJugador    Nombre del jugador.
+     * @param puntajeFinal     Puntaje obtenido en la partida.
+     * @param tiempoSobrevivido Tiempo en segundos que duró la partida.
+     */
     public void mostrarResultados(String nombreJugador, int puntajeFinal, int tiempoSobrevivido) {
         lblPiloto.setText("PILOTO: " + nombreJugador);
         lblPuntaje.setText("PUNTAJE FINAL: " + puntajeFinal);

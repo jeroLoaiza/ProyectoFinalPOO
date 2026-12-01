@@ -25,7 +25,7 @@ import javax.swing.Timer;
  * (enemigos e items), la deteccion y resolucion de colisiones, la gestion del tiempo,
  * la entrada por teclado del usuario y los efectos de sonido.
  *
- * @author Esteban Murillo
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  * @version 1.1
  */
 public class ControladorJuego implements KeyListener, ActionListener {

@@ -2,8 +2,8 @@
  * Panel de juego que maneja la visualización y dibujo de todos los elementos del juego.
  * Controles de renderizado, HUD y gestión de sprites.
  *
- * @version 1.1
- * @author Kevin Kacen Ng
+ * @version 1.0
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  */
 package proyectofinal.mvc.vista;
 import proyectofinal.mvc.modelo.Asteroide;
@@ -194,6 +194,12 @@ public class PanelJuego extends JPanel {
            return null;
         }
 
+    /**
+     * Establece la nave del jugador que se visualizará en este panel.
+     * Cuando se cambia el jugador, se actualizará el renderizado en el próximo repaint.
+     *
+     * @param jugador La nave del jugador a establecer.
+     */
     public void setJugador(NaveJugador jugador) {
         this.jugador = jugador;
     }

@@ -1,3 +1,10 @@
+/**
+ * Panel de bienvenida del juego que muestra la imagen de fondo, el campo para
+ * ingresar el nombre del jugador y botones para iniciar, ver instrucciones o salir.
+ *
+ * @version 1.0
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ */
 package proyectofinal.mvc.vista;
 
 import javax.imageio.ImageIO;
@@ -17,6 +24,12 @@ public class PanelBienvenida extends JPanel {
     private JButton btnInstrucciones;
     private JButton btnSalir;
 
+    /**
+ * Constructor del panel de bienvenida. Inicializa los componentes visuales
+ * incluyendo el campo de texto para el nombre del jugador y los botones de acción.
+ *
+ * @param ventana Referencia a la ventana principal que controla el cambio de pantallas.
+ */
     public PanelBienvenida(VentanaPrincipal ventana) {
         this.ventana = ventana;
         setLayout(null);
@@ -56,6 +69,10 @@ public class PanelBienvenida extends JPanel {
         ubicarComponentes();
     }
 
+    /**
+     * Posiciona y dimensiona los componentes del panel (campo de nombre y botones)
+     * de forma proporcional al tamaño actual de la ventana.
+     */
     private void ubicarComponentes() {
         int w = getWidth() > 0 ? getWidth() : 486;
         int h = getHeight() > 0 ? getHeight() : 763;
@@ -69,6 +86,12 @@ public class PanelBienvenida extends JPanel {
         btnSalir.setBounds((int) (w * 0.156), (int) (h * 0.871), (int) (w * 0.688), (int) (h * 0.070));
     }
 
+    /**
+     * Crea un botón transparente sin bordes ni fondo, con cursor de mano,
+     * utilizado para superponerlo sobre las zonas interactivas de la imagen de fondo.
+     *
+     * @return El botón transparente recién creado.
+     */
     private JButton crearBotonTransparente() {
         JButton boton = new JButton();
         boton.setOpaque(false);
@@ -79,6 +102,10 @@ public class PanelBienvenida extends JPanel {
         return boton;
     }
 
+    /**
+     * Carga la imagen de fondo del panel de bienvenida desde los recursos.
+     * Intenta primero con la extensión .jpg y luego con .png.
+     */
     private void cargarImagen() {
         try {
             URL url = getClass().getResource("/fondoinicio.jpg");
@@ -95,6 +122,11 @@ public class PanelBienvenida extends JPanel {
         }
     }
 
+    /**
+     * Dibuja la imagen de fondo del panel de bienvenida sobre el contexto gráfico.
+     *
+     * @param g Contexto gráfico en el que se dibuja.
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -103,6 +135,12 @@ public class PanelBienvenida extends JPanel {
         }
     }
 
+    /**
+     * Reemplaza el manejador de acción del botón de inicio por la acción indicada.
+     * Elimina cualquier listener previo para evitar ejecuciones duplicadas.
+     *
+     * @param accion Acción a ejecutar cuando se pulse el botón de iniciar.
+     */
     public void setAccionIniciar(Runnable accion) {
         for (var l : btnIniciar.getActionListeners()) {
             btnIniciar.removeActionListener(l);
@@ -110,18 +148,37 @@ public class PanelBienvenida extends JPanel {
         btnIniciar.addActionListener(e -> accion.run());
     }
 
+    /**
+     * Obtiene el botón de iniciar misión.
+     *
+     * @return El botón de iniciar.
+     */
     public JButton getBtnIniciar() {
         return btnIniciar;
     }
 
+    /**
+     * Obtiene el botón de instrucciones.
+     *
+     * @return El botón de instrucciones.
+     */
     public JButton getBtnInstrucciones() {
         return btnInstrucciones;
     }
 
+    /**
+     * Obtiene el nombre del jugador ingresado en el campo de texto,
+     * eliminando espacios en blanco al inicio y al final.
+     *
+     * @return El nombre del jugador sin espacios sobrantes.
+     */
     public String getNombreJugador() {
         return txtNombreJugador.getText().trim();
     }
 
+    /**
+     * Limpia el campo de texto del nombre del jugador.
+     */
     public void limpiarCampos() {
         txtNombreJugador.setText("");
     }

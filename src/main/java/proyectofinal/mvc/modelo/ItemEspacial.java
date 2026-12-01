@@ -5,7 +5,7 @@ package proyectofinal.mvc.modelo;
  * Los items caen verticalmente por la pantalla y pueden otorgar vida, puntos
  * o mejoras segun su tipo y valor.
  *
- * @author Esteban Murillo
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  * @version 1.0
  */
 public class ItemEspacial extends EntidadEspacial {

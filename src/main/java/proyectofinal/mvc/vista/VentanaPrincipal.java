@@ -1,3 +1,11 @@
+/**
+ * Ventana principal de la aplicación que gestiona las diferentes pantallas del juego.
+ * Utiliza un CardLayout para cambiar entre la pantalla de bienvenida, instrucciones,
+ * el juego y la pantalla de Game Over.
+ *
+ * @version 1.0
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ */
 package proyectofinal.mvc.vista;
 
 import proyectofinal.mvc.controlador.ControladorJuego;
@@ -26,6 +34,11 @@ public class VentanaPrincipal extends JFrame {
     private ControladorJuego controladorJuego;
     private ReproductorSonido sonidoMenu = new ReproductorSonido();
 
+    /**
+ * Constructor de la ventana principal. Configura el título, dimensiones, layout
+ * de tarjetas (CardLayout) y añade todas las pantallas del juego (bienvenida,
+ * instrucciones, juego y Game Over). Muestra la pantalla de bienvenida por defecto.
+ */
     public VentanaPrincipal() {
         setTitle("StarRunner: Escape de la nebulosa");
         setSize(ANCHO_VENTANA, ALTO_VENTANA);
@@ -51,6 +64,11 @@ public class VentanaPrincipal extends JFrame {
         mostrarPantalla(PANTALLA_BIENVENIDA);
     }
 
+    /**
+     * Configura la acción del botón de iniciar en la pantalla de bienvenida.
+     * Al pulsar, valida el nombre del jugador, crea la nave, el controlador
+     * y cambia a la pantalla de juego iniciando la partida.
+     */
     private void configurarAcciones() {
         panelBienvenida.setAccionIniciar(() -> {
             String nombreJugador = panelBienvenida.getNombreJugador();
@@ -72,6 +90,12 @@ public class VentanaPrincipal extends JFrame {
         });
     }
 
+    /**
+     * Muestra la pantalla especificada haciendo cambio de panel usando CardLayout.
+     * Si es la pantalla de bienvenida y no suena la música, la reproduce.
+     *
+     * @param nombrePantalla Nombre de la pantalla a mostrar (BIENVENIDA, INSTRUCCIONES, JUEGO, GAME_OVER).
+     */
     public void mostrarPantalla(String nombrePantalla) {
         cardLayout.show(contenedorPrincipal, nombrePantalla);
         if (PANTALLA_BIENVENIDA.equals(nombrePantalla) && !sonidoMenu.estaSonandoMusica()) {
@@ -79,14 +103,29 @@ public class VentanaPrincipal extends JFrame {
         }
     }
 
+    /**
+     * Obtiene el panel de juego.
+     *
+     * @return El panel de juego.
+     */
     public PanelJuego getPanelJuego() {
         return panelJuego;
     }
 
+    /**
+     * Obtiene el panel de Game Over.
+     *
+     * @return El panel de Game Over.
+     */
     public PanelGameOver getPanelGameOver() {
         return panelGameOver;
     }
 
+    /**
+     * Obtiene el panel de bienvenida.
+     *
+     * @return El panel de bienvenida.
+     */
     public PanelBienvenida getPanelBienvenida() {
         return panelBienvenida;
     }

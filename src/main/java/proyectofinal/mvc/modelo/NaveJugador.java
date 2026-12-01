@@ -3,7 +3,7 @@
  * Gestiona su posición, vidas, puntaje y estado de superpoder.
  *
  * @version 1.0
- * @author Kevin Kacen Ng
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  */
 package proyectofinal.mvc.modelo;
 

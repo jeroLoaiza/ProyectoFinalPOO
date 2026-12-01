@@ -9,10 +9,27 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 import java.io.IOException;
 import java.net.URL;
 
+/**
+ * Clase responsable de reproducir sonidos y música del juego.
+ * Gestiona la reproducción de efectos de sonido y música de fondo.
+ *
+ * @version 1.0
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ */
 public class ReproductorSonido {
 
+    /**
+     * Clip de audio utilizado para la música de fondo en bucle.
+     */
     private Clip clipMusica;
 
+    /**
+     * Reproduce un sonido indicando si debe reproducirse en bucle (música)
+     * o una única vez (efecto de sonido).
+     *
+     * @param rutaSonido Ruta del recurso de audio dentro del classpath (por ejemplo, "/juego.wav").
+     * @param bucle {@code true} para reproducir en bucle continuo (música); {@code false} para un efecto puntual.
+     */
     public void reproducir(String rutaSonido, boolean bucle) {
         if (bucle) {
             reproducirMusica(rutaSonido);
@@ -21,6 +38,12 @@ public class ReproductorSonido {
         }
     }
 
+    /**
+     * Detiene cualquier música en reproducción y reproduce el archivo indicado
+     * de forma indefinida en bucle continuo.
+     *
+     * @param rutaSonido Ruta del recurso de música dentro del classpath.
+     */
     private void reproducirMusica(String rutaSonido) {
         detenerMusica();
         try {
@@ -38,6 +61,12 @@ public class ReproductorSonido {
         }
     }
 
+    /**
+     * Reproduce un efecto de sonido una sola vez. El clip se cierra automáticamente
+     * cuando termina la reproducción.
+     *
+     * @param rutaSonido Ruta del recurso de efecto de sonido dentro del classpath.
+     */
     private void reproducirEfecto(String rutaSonido) {
         try {
             URL url = getClass().getResource(rutaSonido);
@@ -59,10 +88,18 @@ public class ReproductorSonido {
         }
     }
 
+    /**
+     * Indica si la música de fondo se está reproduciendo actualmente.
+     *
+     * @return {@code true} si hay un clip de música activo en reproducción; {@code false} en caso contrario.
+     */
     public boolean estaSonandoMusica() {
         return clipMusica != null && clipMusica.isRunning();
     }
 
+    /**
+     * Detiene y cierra el clip de música de fondo si se está reproduciendo.
+     */
     public void detenerMusica() {
         if (clipMusica != null) {
             if (clipMusica.isRunning()) {
@@ -74,6 +111,9 @@ public class ReproductorSonido {
         }
     }
 
+    /**
+     * Detiene todas las reproducciones de audio activas (actualmente solo la música de fondo).
+     */
     public void detenerTodo() {
         detenerMusica();
     }
