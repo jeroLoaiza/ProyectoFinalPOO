@@ -30,69 +30,21 @@ import javax.swing.Timer;
  */
 public class ControladorJuego implements KeyListener, ActionListener {
 
-    /**
-     * Modelo que representa la nave del jugador.
-     */
     private NaveJugador jugador;
-
-    /**
-     * Vista correspondiente al lienzo o panel donde se dibuja el juego.
-     */
     private PanelJuego panel;
-
     private VentanaPrincipal ventana;
-    /**
-     * Temporizador del ciclo principal de actualizacion y renderizado (aprox. 60 FPS).
-     */
     private Timer timer;
-
-    /**
-     * Temporizador encargado de spawnear o generar entidades aleatorias periodicamente.
-     */
     private Timer timerGenerador;
-
-    /**
-     * Temporizador encargado de contabilizar los segundos transcurridos de partida.
-     */
     private Timer timerSegundos;
-
-    /**
-     * Temporizador que controla la duracion temporal del superpoder de la nave.
-     */
     private Timer timerSuperpoder;
-
-    /**
-     * Coleccion de entidades espaciales activas en pantalla (enemigos e items).
-     */
     private List<EntidadEspacial> entidades = new ArrayList<>();
-
-    /**
-     * Instancia del reproductor de sonido para efectos de audio y musica ambiental.
-     */
     private ReproductorSonido sonido = new ReproductorSonido();
-
-    /**
-     * Contador de tiempo en segundos de la partida en curso.
-     */
     private int tiempoSegundos = 0;
-
-    /**
-     * Indica si la partida ha finalizado (por ejemplo, al agotarse las vidas del jugador).
-     */
+    private static final int DELAY_GENERADOR_INICIAL = 1200;
+    private int bonoVelocidad = 0;
     private boolean partidaTerminada = false;
-
-    /**
-     * Indicadores de estado de pulsacion de teclas de direccion (arriba, abajo, izquierda, derecha).
-     */
     private boolean arriba, abajo, izquierda, derecha;
 
-    /**
-     * Constructor del controlador de juego.
-     * Asocia el modelo del jugador y la vista del panel, registrando los listeners y temporizadores.
-     *
-     * @param jugador Instancia de la nave del jugador.
-     * @param panel Panel visual en el que se renderiza la partida.
-     */
     public ControladorJuego(NaveJugador jugador, PanelJuego panel, VentanaPrincipal ventana){
         this.jugador = jugador;
         this.panel = panel;
@@ -112,6 +64,11 @@ public class ControladorJuego implements KeyListener, ActionListener {
                 tiempoSegundos++;
                 panel.setTiempoSegundos(tiempoSegundos);
             }
+            if(tiempoSegundos % 10 == 0 && bonoVelocidad < 6) {
+                bonoVelocidad++;
+            }
+            int nuevoDelay = Math.max(450, DELAY_GENERADOR_INICIAL - (tiempoSegundos * 12));
+            timerGenerador.setDelay(nuevoDelay);
         });
     }
 
@@ -122,6 +79,8 @@ public class ControladorJuego implements KeyListener, ActionListener {
     public void iniciar(){
         partidaTerminada = false;
         tiempoSegundos = 0;
+        bonoVelocidad = 0;
+        timerGenerador.setDelay(DELAY_GENERADOR_INICIAL);
         entidades.clear();
         panel.setEntidades(entidades);
         panel.setTiempoSegundos(tiempoSegundos);
@@ -156,7 +115,7 @@ public class ControladorJuego implements KeyListener, ActionListener {
      * restringiendo su desplazamiento a los bordes de la pantalla.
      */
     private void actualizarMovimiento(){
-        int velocidad = 6;
+        int velocidad = 6 + Math.min(3, bonoVelocidad / 2);
         int x = jugador.getX();
         int y = jugador.getY();
 
@@ -181,25 +140,30 @@ public class ControladorJuego implements KeyListener, ActionListener {
      * Genera de forma pseudoaleatoria una nueva entidad (Asteroide, NavePirata o ItemEspacial)
      * en la parte superior del area de juego con probabilidades especificas.
      */
-    private void generarEntidadAleatoria(){
+    private void generarEntidadAleatoria() {
         int anchoPanel = panel.getWidth() > 0 ? panel.getWidth() : 500;
-        int x = (int) (Math.random() * Math.max(1, anchoPanel - 50));
-        int y = -40;
+        int y = -70;
         double probabilidad = Math.random();
 
-        if(probabilidad < 0.45) {
-            entidades.add(new Asteroide(x, y, 45,45,4,1,1));
+        if (probabilidad < 0.45) {
+            int tamEnemigo = 68;
+            int x = (int) (Math.random() * Math.max(1, anchoPanel - tamEnemigo));
+            entidades.add(new Asteroide(x, y, tamEnemigo, tamEnemigo, 4 + bonoVelocidad, 1, 1));
         } else if (probabilidad < 0.75) {
+            int tamEnemigo = 68;
+            int x = (int) (Math.random() * Math.max(1, anchoPanel - tamEnemigo));
             int dir = Math.random() < 0.5 ? 1 : -1;
-            entidades.add(new NavePirata(x, y, 45, 45, 3, 1, 1, dir, anchoPanel));
+            entidades.add(new NavePirata(x, y, tamEnemigo, tamEnemigo, 3 + bonoVelocidad, 1, 1, dir, anchoPanel));
         } else {
+            int tamItem = 44;
+            int x = (int) (Math.random() * Math.max(1, anchoPanel - tamItem));
             double tipoProb = Math.random();
             if (tipoProb < 0.6) {
-                entidades.add(new ItemEspacial(x, y, 32, 32, 3, ItemEspacial.TIPO_PUNTOS, 50));
+                entidades.add(new ItemEspacial(x, y, tamItem, tamItem, 3 + bonoVelocidad, ItemEspacial.TIPO_PUNTOS, 50));
             } else if (tipoProb < 0.85) {
-                entidades.add(new ItemEspacial(x, y, 32, 32, 3, ItemEspacial.TIPO_VIDA, 1));
+                entidades.add(new ItemEspacial(x, y, tamItem, tamItem, 3 + bonoVelocidad, ItemEspacial.TIPO_VIDA, 1));
             } else {
-                entidades.add(new ItemEspacial(x, y, 32, 32, 3, ItemEspacial.TIPO_PODER, 5));
+                entidades.add(new ItemEspacial(x, y, tamItem, tamItem, 3 + bonoVelocidad, ItemEspacial.TIPO_PODER, 5));
             }
         }
     }

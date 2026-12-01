@@ -1,58 +1,113 @@
 package proyectofinal.mvc.vista;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.io.IOException;
+import java.net.URL;
 
 public class PanelBienvenida extends JPanel {
+
     private VentanaPrincipal ventana;
-    private JTextField txtNombreJuegador;
+    private Image imagenFondo;
+    private JTextField txtNombreJugador;
     private JButton btnIniciar;
     private JButton btnInstrucciones;
+    private JButton btnSalir;
 
     public PanelBienvenida(VentanaPrincipal ventana) {
         this.ventana = ventana;
-
-        setBackground(Color.BLACK);
-
         setLayout(null);
+        setBackground(new Color(13, 12, 22));
 
-        JLabel lblTitulo = new JLabel("STARRUNNER: ESCAPE DE LA NEBULOSA", SwingConstants.CENTER);
-        lblTitulo.setFont(new Font("Arial", Font.BOLD, 20));
-        lblTitulo.setForeground(Color.CYAN);
-        lblTitulo.setBounds(20, 60, 460, 50);
-        add(lblTitulo);
+        cargarImagen();
 
+        // Campo de texto transparente encima del recuadro oscuro de la imagen
+        txtNombreJugador = new JTextField();
+        txtNombreJugador.setOpaque(false);
+        txtNombreJugador.setHorizontalAlignment(SwingConstants.CENTER);
+        txtNombreJugador.setFont(new Font("Monospaced", Font.BOLD, 20));
+        txtNombreJugador.setForeground(new Color(130, 255, 130));
+        txtNombreJugador.setCaretColor(Color.WHITE);
+        txtNombreJugador.setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 10));
+        add(txtNombreJugador);
 
-        JLabel lblIntegrantes = new JLabel("<html><div style='text-align: center;'>Desarrollado por: Jeronimo Loaiza Ospina, Esteban Murillo, Kevin Kacen - Programacion Orientada a Objetos</div></html>", SwingConstants.CENTER);
-        lblIntegrantes.setForeground(Color.WHITE);
-        lblIntegrantes.setBounds(20, 130, 460, 60);
-        add(lblIntegrantes);
-
-        JLabel lblPedirNombre = new JLabel("Ingresa tu nombre de piloto:", SwingConstants.CENTER);
-        lblPedirNombre.setFont(new Font("Arial", Font.BOLD, 18));
-        lblPedirNombre.setForeground(Color.WHITE);
-        lblPedirNombre.setBounds(50, 350, 400, 30);
-        add(lblPedirNombre);
-
-        txtNombreJuegador = new JTextField();
-        txtNombreJuegador.setBounds(75, 385, 350, 30);
-        add(txtNombreJuegador);
-
-        btnIniciar = new JButton("INICIAR MISIÓN");
-        btnIniciar.setBounds(100, 460, 300, 45);
+        // Botones transparentes encima de los 3 recuadros morados de la imagen
+        btnIniciar = crearBotonTransparente();
         btnIniciar.addActionListener(e -> ventana.mostrarPantalla(VentanaPrincipal.PANTALLA_JUEGO));
         add(btnIniciar);
 
-        btnInstrucciones = new JButton("INSTRUCCIONES");
-        btnInstrucciones.setBounds(100, 520, 300, 45);
+        btnInstrucciones = crearBotonTransparente();
         btnInstrucciones.addActionListener(e -> ventana.mostrarPantalla(VentanaPrincipal.PANTALLA_INSTRUCCIONES));
         add(btnInstrucciones);
+
+        btnSalir = crearBotonTransparente();
+        btnSalir.addActionListener(e -> System.exit(0));
+        add(btnSalir);
+
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                ubicarComponentes();
+            }
+        });
+        ubicarComponentes();
     }
 
-    // ... dentro de PanelBienvenida ...
+    private void ubicarComponentes() {
+        int w = getWidth() > 0 ? getWidth() : 486;
+        int h = getHeight() > 0 ? getHeight() : 763;
 
-    public void setAccionIniciar(Runnable accionIniciar) {
-        btnIniciar.addActionListener(e -> accionIniciar.run());
+        // Cuadro de texto para el nombre del piloto
+        txtNombreJugador.setBounds((int) (w * 0.075), (int) (h * 0.536), (int) (w * 0.850), (int) (h * 0.064));
+
+        // 3 botones: Iniciar misión, Instrucciones y Salir
+        btnIniciar.setBounds((int) (w * 0.156), (int) (h * 0.669), (int) (w * 0.688), (int) (h * 0.070));
+        btnInstrucciones.setBounds((int) (w * 0.156), (int) (h * 0.770), (int) (w * 0.688), (int) (h * 0.070));
+        btnSalir.setBounds((int) (w * 0.156), (int) (h * 0.871), (int) (w * 0.688), (int) (h * 0.070));
+    }
+
+    private JButton crearBotonTransparente() {
+        JButton boton = new JButton();
+        boton.setOpaque(false);
+        boton.setContentAreaFilled(false);
+        boton.setBorderPainted(false);
+        boton.setFocusPainted(false);
+        boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        return boton;
+    }
+
+    private void cargarImagen() {
+        try {
+            URL url = getClass().getResource("/fondoinicio.jpg");
+            if (url == null) {
+                url = getClass().getResource("/fondoinicio.png");
+            }
+            if (url != null) {
+                imagenFondo = ImageIO.read(url);
+            } else {
+                System.err.println("No se encontró /fondoinicio.jpg");
+            }
+        } catch (IOException e) {
+            System.err.println("Error al cargar fondoinicio: " + e.getMessage());
+        }
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        if (imagenFondo != null) {
+            g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
+        }
+    }
+
+    public void setAccionIniciar(Runnable accion) {
+        for (var l : btnIniciar.getActionListeners()) {
+            btnIniciar.removeActionListener(l);
+        }
+        btnIniciar.addActionListener(e -> accion.run());
     }
 
     public JButton getBtnIniciar() {
@@ -64,10 +119,10 @@ public class PanelBienvenida extends JPanel {
     }
 
     public String getNombreJugador() {
-        return txtNombreJuegador.getText().trim();
+        return txtNombreJugador.getText().trim();
     }
 
     public void limpiarCampos() {
-        txtNombreJuegador.setText("");
+        txtNombreJugador.setText("");
     }
 }

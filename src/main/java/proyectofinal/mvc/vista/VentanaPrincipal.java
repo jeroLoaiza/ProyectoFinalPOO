@@ -1,6 +1,7 @@
 package proyectofinal.mvc.vista;
 
 import proyectofinal.mvc.controlador.ControladorJuego;
+import proyectofinal.mvc.controlador.ReproductorSonido;
 import proyectofinal.mvc.modelo.NaveJugador;
 
 import javax.swing.*;
@@ -23,6 +24,7 @@ public class VentanaPrincipal extends JFrame {
     private PanelJuego panelJuego;
     private PanelGameOver panelGameOver;
     private ControladorJuego controladorJuego;
+    private ReproductorSonido sonidoMenu = new ReproductorSonido();
 
     public VentanaPrincipal() {
         setTitle("StarRunner: Escape de la nebulosa");
@@ -55,22 +57,26 @@ public class VentanaPrincipal extends JFrame {
             if (nombreJugador.isEmpty()) {
                 nombreJugador = "Piloto Anónimo";
             }
-            NaveJugador naveJugador = new NaveJugador(ANCHO_VENTANA / 2 - 30, ALTO_VENTANA - 100,60,60,6, nombreJugador);
+            NaveJugador naveJugador = new NaveJugador(ANCHO_VENTANA / 2 - 36, ALTO_VENTANA - 125,72,72,6, nombreJugador);
             panelJuego.setJugador(naveJugador);
 
             if(controladorJuego != null) {
                 controladorJuego.finalizarPartida();
             }
             controladorJuego = new ControladorJuego(naveJugador , panelJuego, this);
+            sonidoMenu.detenerTodo();
 
             mostrarPantalla(PANTALLA_JUEGO);
-                    panelJuego.requestFocusInWindow();
+            panelJuego.requestFocusInWindow();
             controladorJuego.iniciar();
         });
     }
 
     public void mostrarPantalla(String nombrePantalla) {
         cardLayout.show(contenedorPrincipal, nombrePantalla);
+        if (PANTALLA_BIENVENIDA.equals(nombrePantalla) && !sonidoMenu.estaSonandoMusica()) {
+            sonidoMenu.reproducir("/inicio.wav", true);
+        }
     }
 
     public PanelJuego getPanelJuego() {
