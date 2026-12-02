@@ -21,17 +21,28 @@ import javax.swing.JPanel;
  */
 
 public class PanelJuego extends JPanel {
+    /** Nave del jugador que se dibuja en pantalla. */
     private NaveJugador jugador;
+    /** Enemigos e ítems que están en pantalla. */
     private List<EntidadEspacial> entidades;
+    /** Segundos que lleva la partida, mostrados en el marcador. */
     private int tiempoSegundos;
 
+    /** Imagen de la nave del jugador en estado normal. */
     private Image spriteNaveJugador;
+    /** Imagen de la nave del jugador con el superpoder activo. */
     private Image spriteNaveJugadorPoder;
+    /** Imágenes de los tres tipos de asteroide. */
     private Image[] spritesAsteroide = new Image[3];
+    /** Imagen de la nave pirata. */
     private Image spriteNavePirata;
+    /** Imagen del ítem de puntos (estrella). */
     private Image spritePunto;
+    /** Imagen del ítem de vida (corazón). */
     private Image spriteVida;
+    /** Imagen del ítem de superpoder (núcleo). */
     private Image spritePoder;
+    /** Fondo animado (GIF) del espacio. */
     private Image fondoAnimado;
 
     /**

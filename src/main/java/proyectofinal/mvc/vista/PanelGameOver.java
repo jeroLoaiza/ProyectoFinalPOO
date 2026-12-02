@@ -26,20 +26,32 @@ public class PanelGameOver extends JPanel {
 
     private static final boolean MODO_GUIA = false;
 
+    /** Ventana principal que controla el cambio de pantallas. */
     private VentanaPrincipal ventana;
+    /** Gestor que guarda las partidas y devuelve el Top 3. */
     private GestorRanking gestorRanking;
+    /** Imagen de fondo de la pantalla de Game Over. */
     private Image imagenFondo;
 
+    /** Panel con el resumen de la partida (piloto, puntaje y tiempo). */
     private JPanel panelResumen;
+    /** Etiqueta con el nombre del piloto. */
     private JLabel lblPiloto;
+    /** Etiqueta con el puntaje final. */
     private JLabel lblPuntaje;
+    /** Etiqueta con el tiempo total jugado. */
     private JLabel lblTiempo;
 
+    /** Contenedor con desplazamiento de la tabla del Top 3. */
     private JScrollPane scrollTabla;
+    /** Tabla que muestra las tres mejores partidas. */
     private JTable tablaTop3;
+    /** Modelo de datos de la tabla del Top 3. */
     private DefaultTableModel modeloTabla;
 
+    /** Botón para volver a la pantalla de bienvenida y jugar de nuevo. */
     private JButton btnReiniciar;
+    /** Botón para cerrar el juego. */
     private JButton btnSalir;
 
     /**

@@ -12,6 +12,18 @@ import javax.swing.*;
  */
 
 public class Main {
+
+    /**
+     * Crea la clase principal. No se usa: el juego arranca desde {@link #main(String[])}.
+     */
+    public Main() {
+    }
+    /**
+     * Punto de entrada del juego. Crea y muestra la ventana principal
+     * dentro del hilo de eventos de Swing.
+     *
+     * @param args argumentos de la línea de comandos (no se usan).
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             VentanaPrincipal ventana = new VentanaPrincipal();

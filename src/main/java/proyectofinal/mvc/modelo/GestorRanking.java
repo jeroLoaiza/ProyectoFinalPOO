@@ -21,6 +21,12 @@ import java.util.List;
 public class GestorRanking {
 
     /**
+     * Crea un gestor de ranking que trabaja sobre el archivo historial_jugadores.txt.
+     */
+    public GestorRanking() {
+    }
+
+    /**
      * Nombre y ruta del archivo de texto plano donde se almacena el historial de jugadores.
      */
     private static final String RUTA_ARRCHIVO = "historial_jugadores.txt";

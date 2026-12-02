@@ -17,22 +17,36 @@ import java.awt.*;
  */
 
 public class VentanaPrincipal extends JFrame {
+    /** Ancho de la ventana del juego, en píxeles. */
     public static final int ANCHO_VENTANA = 500;
+    /** Alto de la ventana del juego, en píxeles. */
     public static final int ALTO_VENTANA = 800;
 
+    /** Nombre de la pantalla de bienvenida dentro del CardLayout. */
     public static final String PANTALLA_BIENVENIDA = "BIENVENIDA";
+    /** Nombre de la pantalla de instrucciones dentro del CardLayout. */
     public static final String PANTALLA_INSTRUCCIONES = "INSTRUCCIONES";
+    /** Nombre de la pantalla de juego dentro del CardLayout. */
     public static final String PANTALLA_JUEGO = "JUEGO";
+    /** Nombre de la pantalla de Game Over dentro del CardLayout. */
     public static final String PANTALLA_GAME_OVER = "GAME_OVER";
 
+    /** Layout que permite cambiar entre pantallas sin cerrar la ventana. */
     private CardLayout cardLayout;
+    /** Panel que contiene todas las pantallas del juego. */
     private JPanel contenedorPrincipal;
 
+    /** Pantalla de bienvenida. */
     private PanelBienvenida panelBienvenida;
+    /** Pantalla de instrucciones. */
     private PanelInstrucciones panelInstrucciones;
+    /** Pantalla donde se dibuja la partida. */
     private PanelJuego panelJuego;
+    /** Pantalla de Game Over con el Top 3. */
     private PanelGameOver panelGameOver;
+    /** Controlador de la partida en curso. */
     private ControladorJuego controladorJuego;
+    /** Reproductor de la música de los menús. */
     private ReproductorSonido sonidoMenu = new ReproductorSonido();
 
     /**

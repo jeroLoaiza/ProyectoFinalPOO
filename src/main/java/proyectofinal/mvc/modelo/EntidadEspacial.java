@@ -10,10 +10,15 @@ import java.awt.Rectangle;
  */
 
 public abstract class EntidadEspacial {
+    /** Posición horizontal de la entidad en pantalla, en píxeles. */
     protected int x;
+    /** Posición vertical de la entidad en pantalla, en píxeles. */
     protected int y;
+    /** Ancho de la entidad, en píxeles. */
     protected int ancho;
+    /** Alto de la entidad, en píxeles. */
     protected int alto;
+    /** Cantidad de píxeles que avanza la entidad en cada actualización. */
     protected int velocidad;
 
     /**

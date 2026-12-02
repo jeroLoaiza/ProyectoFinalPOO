@@ -29,4 +29,11 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/recursos</directory>
+            </resource>
+        </resources>
+    </build>
 </project>

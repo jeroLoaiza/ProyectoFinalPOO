@@ -9,11 +9,25 @@ package proyectofinal.mvc.modelo;
  */
 
 public class NaveJugador extends EntidadEspacial {
+    /** Nombre del piloto escrito en la pantalla de bienvenida. */
     private String nombre;
+    /** Vidas que le quedan al jugador (empieza con 3). */
     private int vidas;
+    /** Puntaje acumulado en la partida. */
     private int puntaje;
+    /** Indica si el superpoder está activo. */
     private boolean superpoder;
 
+    /**
+     * Crea la nave del jugador con 3 vidas, puntaje en cero y sin superpoder.
+     *
+     * @param x posición horizontal inicial.
+     * @param y posición vertical inicial.
+     * @param ancho ancho de la nave en píxeles.
+     * @param alto alto de la nave en píxeles.
+     * @param velocidad píxeles que se mueve la nave en cada actualización.
+     * @param nombre nombre del piloto.
+     */
     public NaveJugador(int x, int y, int ancho, int alto, int velocidad, String nombre) {
         super(x, y, ancho, alto, velocidad);
         this.nombre = nombre;

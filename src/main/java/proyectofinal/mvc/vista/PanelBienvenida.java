@@ -18,11 +18,17 @@ import java.net.URL;
 
 public class PanelBienvenida extends JPanel {
 
+    /** Ventana principal que controla el cambio de pantallas. */
     private VentanaPrincipal ventana;
+    /** Imagen de fondo de la pantalla de bienvenida. */
     private Image imagenFondo;
+    /** Campo de texto donde el jugador escribe su nombre. */
     private JTextField txtNombreJugador;
+    /** Botón transparente para iniciar la partida. */
     private JButton btnIniciar;
+    /** Botón transparente para ver las instrucciones. */
     private JButton btnInstrucciones;
+    /** Botón transparente para cerrar el juego. */
     private JButton btnSalir;
 
     /**
