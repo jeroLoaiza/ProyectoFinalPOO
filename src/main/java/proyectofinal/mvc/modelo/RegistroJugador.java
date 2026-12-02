@@ -6,7 +6,7 @@ package proyectofinal.mvc.modelo;
  * Implementa {@link Comparable} para permitir el ordenamiento descendente segun el puntaje.
  *
  * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
- * @version 1.0
+ * @version 2.0
  */
 public class RegistroJugador implements Comparable<RegistroJugador> {
 

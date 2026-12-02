@@ -1,10 +1,3 @@
-/**
- * Panel que muestra las instrucciones de juego con la descripción de controles
- * y objetivos de la misión.
- *
- * @version 1.0
- * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
- */
 package proyectofinal.mvc.vista;
 
 import javax.swing.*;
@@ -14,9 +7,10 @@ import java.awt.*;
  * Panel que muestra las instrucciones de juego con la descripción de controles
  * y objetivos de la misión.
  *
- * @version 1.0
+ * @version 2.0
  * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  */
+
 public class PanelInstrucciones extends JPanel {
     private VentanaPrincipal ventana;
     private JButton btnVolver;

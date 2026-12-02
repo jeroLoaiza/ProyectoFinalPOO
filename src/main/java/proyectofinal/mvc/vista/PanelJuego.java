@@ -1,10 +1,3 @@
-/**
- * Panel de juego que maneja la visualización y dibujo de todos los elementos del juego.
- * Controles de renderizado, HUD y gestión de sprites.
- *
- * @version 1.0
- * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
- */
 package proyectofinal.mvc.vista;
 import proyectofinal.mvc.modelo.Asteroide;
 import proyectofinal.mvc.modelo.EntidadEspacial;
@@ -18,6 +11,14 @@ import javax.swing.*;
 import java.io.IOException;
 import java.util.List;
 import javax.swing.JPanel;
+
+/**
+ * Panel de juego que maneja la visualización y dibujo de todos los elementos del juego.
+ * Controles de renderizado, HUD y gestión de sprites.
+ *
+ * @version 1.0
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ */
 
 public class PanelJuego extends JPanel {
     private NaveJugador jugador;

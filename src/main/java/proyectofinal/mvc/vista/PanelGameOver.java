@@ -1,15 +1,7 @@
-/**
- * Panel que muestra la pantalla de Game Over con el resumen de la partida,
- * la tabla de los mejores puntajes y botones para reiniciar o salir.
- *
- * @version 1.0
- * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
- */
 package proyectofinal.mvc.vista;
 
 import proyectofinal.mvc.modelo.GestorRanking;
 import proyectofinal.mvc.modelo.RegistroJugador;
-
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
@@ -21,6 +13,14 @@ import java.awt.event.ComponentEvent;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
+
+/**
+ * Panel que muestra la pantalla de Game Over con el resumen de la partida,
+ * la tabla de los mejores puntajes y botones para reiniciar o salir.
+ *
+ * @version 2.0
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ */
 
 public class PanelGameOver extends JPanel {
 

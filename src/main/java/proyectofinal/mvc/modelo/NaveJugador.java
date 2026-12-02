@@ -1,11 +1,12 @@
+package proyectofinal.mvc.modelo;
+
 /**
  * Representa la nave del jugador en el juego.
  * Gestiona su posición, vidas, puntaje y estado de superpoder.
  *
- * @version 1.0
+ * @version 2.0
  * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  */
-package proyectofinal.mvc.modelo;
 
 public class NaveJugador extends EntidadEspacial {
     private String nombre;
@@ -13,16 +14,6 @@ public class NaveJugador extends EntidadEspacial {
     private int puntaje;
     private boolean superpoder;
 
-    /**
-     * Constructor para inicializar la nave del jugador.
-     *
-     * @param x la coordenada x inicial
-     * @param y la coordenada y inicial
-     * @param ancho el ancho de la nave
-     * @param alto la altura de la nave
-     * @param velocidad la velocidad de movimiento
-     * @param nombre el nombre del jugador
-     */
     public NaveJugador(int x, int y, int ancho, int alto, int velocidad, String nombre) {
         super(x, y, ancho, alto, velocidad);
         this.nombre = nombre;

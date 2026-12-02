@@ -13,7 +13,7 @@ import java.net.URL;
  * Clase responsable de reproducir sonidos y música del juego.
  * Gestiona la reproducción de efectos de sonido y música de fondo.
  *
- * @version 1.0
+ * @version 2.0
  * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  */
 public class ReproductorSonido {

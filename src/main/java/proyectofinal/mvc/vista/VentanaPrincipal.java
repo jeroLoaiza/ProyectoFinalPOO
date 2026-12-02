@@ -1,11 +1,3 @@
-/**
- * Ventana principal de la aplicación que gestiona las diferentes pantallas del juego.
- * Utiliza un CardLayout para cambiar entre la pantalla de bienvenida, instrucciones,
- * el juego y la pantalla de Game Over.
- *
- * @version 1.0
- * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
- */
 package proyectofinal.mvc.vista;
 
 import proyectofinal.mvc.controlador.ControladorJuego;
@@ -14,6 +6,15 @@ import proyectofinal.mvc.modelo.NaveJugador;
 
 import javax.swing.*;
 import java.awt.*;
+
+/**
+ * Ventana principal de la aplicación que gestiona las diferentes pantallas del juego.
+ * Utiliza un CardLayout para cambiar entre la pantalla de bienvenida, instrucciones,
+ * el juego y la pantalla de Game Over.
+ *
+ * @version 2.0
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ */
 
 public class VentanaPrincipal extends JFrame {
     public static final int ANCHO_VENTANA = 500;

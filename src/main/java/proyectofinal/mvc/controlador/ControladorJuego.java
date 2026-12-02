@@ -32,7 +32,7 @@ import java.util.List;
  * velocidad y limites que el teclado.
  *
  * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
- * @version 1.1
+ * @version 2.0
  */
 public class ControladorJuego implements KeyListener, ActionListener {
 

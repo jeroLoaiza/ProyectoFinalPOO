@@ -16,7 +16,7 @@ import java.util.List;
  * la clasificacion de los mejores puntajes (Top 3).
  *
  * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
- * @version 1.0
+ * @version 2.0
  */
 public class GestorRanking {
 

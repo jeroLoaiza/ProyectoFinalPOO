@@ -1,10 +1,3 @@
-/**
- * Panel de bienvenida del juego que muestra la imagen de fondo, el campo para
- * ingresar el nombre del jugador y botones para iniciar, ver instrucciones o salir.
- *
- * @version 1.0
- * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
- */
 package proyectofinal.mvc.vista;
 
 import javax.imageio.ImageIO;
@@ -14,6 +7,14 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.io.IOException;
 import java.net.URL;
+
+/**
+ * Panel de bienvenida del juego que muestra la imagen de fondo, el campo para
+ * ingresar el nombre del jugador y botones para iniciar, ver instrucciones o salir.
+ *
+ * @version 2.0
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ */
 
 public class PanelBienvenida extends JPanel {
 

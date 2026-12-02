@@ -6,7 +6,7 @@ package proyectofinal.mvc.modelo;
  * y la cantidad de impacto o dano que provocan al colisionar.
  *
  * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
- * @version 1.0
+ * @version 2.0
  */
 public abstract class Enemigo extends EntidadEspacial {
 

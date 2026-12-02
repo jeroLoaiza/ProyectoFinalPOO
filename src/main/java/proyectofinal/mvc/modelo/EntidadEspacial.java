@@ -1,13 +1,13 @@
+package proyectofinal.mvc.modelo;
+import java.awt.Rectangle;
+
 /**
  * Clase base para entidades espaciales en el juego.
  * Define propiedades comunes como posición, dimensiones y velocidad.
  *
- * @version 1.0
+ * @version 2.0
  * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  */
-package proyectofinal.mvc.modelo;
-
-import java.awt.Rectangle;
 
 public abstract class EntidadEspacial {
     protected int x;

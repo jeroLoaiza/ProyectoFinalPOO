@@ -6,7 +6,7 @@ package proyectofinal.mvc.modelo;
  * o mejoras segun su tipo y valor.
  *
  * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
- * @version 1.0
+ * @version 2.0
  */
 public class ItemEspacial extends EntidadEspacial {
 
