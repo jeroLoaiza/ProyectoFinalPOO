@@ -5,33 +5,40 @@ import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 import javax.sound.sampled.LineEvent;
 import javax.sound.sampled.LineListener;
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.UnsupportedAudioFileException;
 import java.io.File;
-import java.io.IOException;
 import java.net.URL;
-import java.sql.SQLOutput;
 
 /**
- * Clase responsable de reproducir sonidos y música del juego.
- * Gestiona la reproducción de efectos de sonido y música de fondo.
+ * Reproduce la música de fondo y los efectos de sonido del juego.
+ * <p>
+ * Cada sonido se carga y se reproduce en un hilo aparte ({@link Thread}) para que
+ * el juego no se detenga mientras se lee el archivo de audio. La música se repite
+ * en bucle y los efectos suenan una sola vez.
+ * </p>
  *
- * @version 2.0
+ * @version 3.0
  * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  */
 public class ReproductorSonido {
 
     /**
-     * Clip de audio utilizado para la música de fondo en bucle.
+     * Clip de audio de la música de fondo que se repite en bucle.
      */
     private Clip clipMusica;
 
     /**
-     * Reproduce un sonido indicando si debe reproducirse en bucle (música)
-     * o una única vez (efecto de sonido).
+     * Crea un reproductor de sonido sin ninguna música cargada.
+     */
+    public ReproductorSonido() {
+        // No necesita inicializar nada: la música se carga al llamar a reproducir().
+    }
+
+    /**
+     * Reproduce un sonido como música en bucle o como efecto de una sola vez.
      *
-     * @param rutaSonido Ruta del recurso de audio dentro del classpath (por ejemplo, "/juego.wav").
-     * @param bucle {@code true} para reproducir en bucle continuo (música); {@code false} para un efecto puntual.
+     * @param rutaSonido ruta del archivo de audio dentro de los recursos (por ejemplo, "/juego.wav").
+     * @param bucle {@code true} para reproducirlo como música en bucle;
+     *              {@code false} para reproducirlo una sola vez como efecto.
      */
     public void reproducir(String rutaSonido, boolean bucle) {
         if (bucle) {
@@ -42,19 +49,19 @@ public class ReproductorSonido {
     }
 
     /**
-     * Detiene cualquier música en reproducción y reproduce el archivo indicado
-     * de forma indefinida en bucle continuo.
+     * Detiene la música que esté sonando y reproduce en bucle la indicada.
+     * La carga y reproducción se hacen en un hilo aparte llamado "hiloMusica".
      *
-     * @param rutaSonido Ruta del recurso de música dentro del classpath.
+     * @param rutaSonido ruta del archivo de música dentro de los recursos.
      */
     private void reproducirMusica(final String rutaSonido) {
         Runnable tareaMusica = new Runnable() {
             @Override
-            public void run(){
-                synchronized (ReproductorSonido.this){
+            public void run() {
+                synchronized (ReproductorSonido.this) {
                     detenerMusica();
                     try (AudioInputStream audio = cargarAudio(rutaSonido)) {
-                        if (audio == null){
+                        if (audio == null) {
                             return;
                         }
                         clipMusica = AudioSystem.getClip();
@@ -73,17 +80,17 @@ public class ReproductorSonido {
     }
 
     /**
-     * Reproduce un efecto de sonido una sola vez. El clip se cierra automáticamente
-     * cuando termina la reproducción.
+     * Reproduce un efecto de sonido una sola vez en un hilo aparte.
+     * El clip se cierra solo cuando termina de sonar.
      *
-     * @param rutaSonido Ruta del recurso de efecto de sonido dentro del classpath.
+     * @param rutaSonido ruta del archivo del efecto dentro de los recursos.
      */
     private void reproducirEfecto(final String rutaSonido) {
         Runnable tareaEfecto = new Runnable() {
             @Override
             public void run() {
-                try(AudioInputStream audio = cargarAudio(rutaSonido)){
-                    if (audio == null){
+                try (AudioInputStream audio = cargarAudio(rutaSonido)) {
+                    if (audio == null) {
                         return;
                     }
                     final Clip clip = AudioSystem.getClip();
@@ -99,43 +106,54 @@ public class ReproductorSonido {
                     clip.start();
                 } catch (Exception e) {
                     System.err.println("Error al reproducir efecto: " + e.getMessage());
-                 }
-             }
+                }
+            }
         };
         Thread hiloEfecto = new Thread(tareaEfecto, "Hilo-Efecto-Sonido");
         hiloEfecto.setDaemon(true);
         hiloEfecto.start();
     }
 
-    private AudioInputStream cargarAudio(String rutaSonido) throws Exception{
-        if (rutaSonido == null || rutaSonido.trim().isEmpty()){
+    /**
+     * Abre un archivo de audio. Primero lo busca dentro de los recursos del proyecto
+     * y, si no lo encuentra, lo busca como archivo en el disco.
+     *
+     * @param rutaSonido ruta del archivo de audio.
+     * @return el flujo de audio listo para reproducir, o {@code null} si la ruta
+     *         está vacía o el archivo no existe.
+     * @throws Exception si el archivo existe pero no se puede leer o su formato
+     *                   de audio no es compatible.
+     */
+    private AudioInputStream cargarAudio(String rutaSonido) throws Exception {
+        if (rutaSonido == null || rutaSonido.trim().isEmpty()) {
             return null;
         }
-        URL recurso =  getClass().getResource(rutaSonido);
-        if(recurso == null && !rutaSonido.startsWith("/")){
+        URL recurso = getClass().getResource(rutaSonido);
+        if (recurso == null && !rutaSonido.startsWith("/")) {
             recurso = getClass().getResource("/" + rutaSonido);
         }
-        if(recurso != null){
+        if (recurso != null) {
             return AudioSystem.getAudioInputStream(recurso);
         }
         File archivo = new File(rutaSonido);
-        if(archivo.exists()){
+        if (archivo.exists()) {
             return AudioSystem.getAudioInputStream(archivo);
         }
-        System.err.println("No se encontro el archivo de sonido" + rutaSonido);
+        System.err.println("No se encontró el archivo de sonido: " + rutaSonido);
         return null;
     }
+
     /**
-     * Indica si la música de fondo se está reproduciendo actualmente.
+     * Indica si la música de fondo está sonando en este momento.
      *
-     * @return {@code true} si hay un clip de música activo en reproducción; {@code false} en caso contrario.
+     * @return {@code true} si hay música sonando; {@code false} si no.
      */
     public boolean estaSonandoMusica() {
         return clipMusica != null && clipMusica.isRunning();
     }
 
     /**
-     * Detiene y cierra el clip de música de fondo si se está reproduciendo.
+     * Detiene la música de fondo y libera el clip, si había uno abierto.
      */
     public void detenerMusica() {
         if (clipMusica != null) {
@@ -149,7 +167,8 @@ public class ReproductorSonido {
     }
 
     /**
-     * Detiene todas las reproducciones de audio activas (actualmente solo la música de fondo).
+     * Detiene todo el audio del reproductor. Por ahora solo detiene la música,
+     * porque los efectos se cierran solos al terminar.
      */
     public void detenerTodo() {
         detenerMusica();
