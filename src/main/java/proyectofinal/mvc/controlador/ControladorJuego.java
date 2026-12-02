@@ -24,7 +24,12 @@ import java.util.List;
  * Controlador principal del juego espacial bajo el patron Modelo-Vista-Controlador (MVC).
  * Se encarga de coordinar el bucle principal de juego, la generacion aleatoria de entidades
  * (enemigos e items), la deteccion y resolucion de colisiones, la gestion del tiempo,
- * la entrada por teclado del usuario y los efectos de sonido.
+ * la entrada por teclado del usuario, el control mediante gamepad/joystick y los efectos de sonido.
+ * <p>
+ * Admite dos formas de entrada: teclado (teclas WASD y flechas direccionales) y joystick/gamepad
+ * a traves de la libreria Jamepad (SDL gamepad). Cuando un mando esta conectado, los ejes del
+ * stick izquierdo y el pad direccional del mando desplazan la nave del jugador con la misma
+ * velocidad y limites que el teclado.
  *
  * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
  * @version 1.1
@@ -45,8 +50,22 @@ public class ControladorJuego implements KeyListener, ActionListener {
     private int bonoVelocidad = 0;
     private boolean partidaTerminada = false;
     private boolean arriba, abajo, izquierda, derecha;
+
+    /**
+     * Gestor de mandos/gamepad (Jamepad) utilizado para detectar y leer la entrada del joystick.
+     * Puede ser {@code null} si no hay mandos disponibles o no se pudo inicializar.
+     */
     private ControllerManager mandos;
 
+    /**
+     * Constructor del controlador de juego. Inicializa el jugador, el panel,
+     * la ventana, los temporizadores del bucle principal y los generadores de entidades,
+     * e inicializa el sistema de joystick/gamepad mediante Jamepad.
+     *
+     * @param jugador    Nave del jugador que controla el juego.
+     * @param panel      Panel donde se renderiza la partida.
+     * @param ventana    Ventana principal de la aplicacion (para transiciones de pantalla).
+     */
     public ControladorJuego(NaveJugador jugador, PanelJuego panel, VentanaPrincipal ventana) {
         this.jugador = jugador;
         this.panel = panel;
@@ -74,12 +93,12 @@ public class ControladorJuego implements KeyListener, ActionListener {
         });
         this.mandos = new ControllerManager();
         this.mandos.initSDLGamepad();
-
     }
 
     /**
      * Inicia una nueva partida restableciendo las variables de estado, temporizadores,
-     * entidades activas y reproduciendo la musica de fondo.
+     * entidades activas y reproduciendo la musica de fondo. Si no hay joystick/gamepad conectado
+     * o no se pudo inicializar, la partida funcionara solo con entrada de teclado.
      */
     public void iniciar() {
         partidaTerminada = false;
@@ -116,8 +135,12 @@ public class ControladorJuego implements KeyListener, ActionListener {
     }
 
     /**
-     * Actualiza la posicion de la nave del jugador con base en las teclas actualmente presionadas,
-     * restringiendo su desplazamiento a los bordes de la pantalla.
+     * Actualiza la posicion de la nave del jugador con base en las teclas actualmente presionadas
+     * (WASD o flechas) o en el joystick/gamepad conectado, restringiendo su desplazamiento
+     * a los bordes de la pantalla.
+     * <p>
+     * Si el joystick esta conectado, se lee el estado del eje izquierdo y del pad direccional
+     * del mando y se aplica la direccion correspondiente.
      */
     private void actualizarMovimiento() {
         int velocidad = 6 + Math.min(3, bonoVelocidad / 2);
