@@ -86,4 +86,15 @@ public class GestorRanking {
         }
         return top3;
     }
+
+    /**
+     * Obtiene todos los registros de partidas ordenados de mayor a menor puntaje.
+     *
+     * @return Lista completa de {@link RegistroJugador} ordenada.
+     */
+    public List<RegistroJugador> obtenerTodos() {
+        List<RegistroJugador> registros = leerHistorial();
+        Collections.sort(registros);
+        return registros;
+    }
 }

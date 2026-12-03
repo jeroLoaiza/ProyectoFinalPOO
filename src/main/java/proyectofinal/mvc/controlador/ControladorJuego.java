@@ -62,9 +62,9 @@ public class ControladorJuego implements KeyListener, ActionListener {
      * la ventana, los temporizadores del bucle principal y los generadores de entidades,
      * e inicializa el sistema de joystick/gamepad mediante Jamepad.
      *
-     * @param jugador    Nave del jugador que controla el juego.
-     * @param panel      Panel donde se renderiza la partida.
-     * @param ventana    Ventana principal de la aplicacion (para transiciones de pantalla).
+     * @param jugador Nave del jugador que controla el juego.
+     * @param panel   Panel donde se renderiza la partida.
+     * @param ventana Ventana principal de la aplicacion (para transiciones de pantalla).
      */
     public ControladorJuego(NaveJugador jugador, PanelJuego panel, VentanaPrincipal ventana) {
         this.jugador = jugador;
@@ -160,7 +160,6 @@ public class ControladorJuego implements KeyListener, ActionListener {
                 if (estado.leftStickY < -zonaMuerta || estado.dpadDown) y += velocidad;
                 if (estado.leftStickX < -zonaMuerta || estado.dpadLeft) x -= velocidad;
                 if (estado.leftStickX > zonaMuerta || estado.dpadRight) x += velocidad;
-
             }
         }
 

@@ -12,8 +12,8 @@ import java.awt.*;
  * Utiliza un CardLayout para cambiar entre la pantalla de bienvenida, instrucciones,
  * el juego y la pantalla de Game Over.
  *
- * @version 2.0
  * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ * @version 2.0
  */
 
 public class VentanaPrincipal extends JFrame {
@@ -36,10 +36,10 @@ public class VentanaPrincipal extends JFrame {
     private ReproductorSonido sonidoMenu = new ReproductorSonido();
 
     /**
- * Constructor de la ventana principal. Configura el título, dimensiones, layout
- * de tarjetas (CardLayout) y añade todas las pantallas del juego (bienvenida,
- * instrucciones, juego y Game Over). Muestra la pantalla de bienvenida por defecto.
- */
+     * Constructor de la ventana principal. Configura el título, dimensiones, layout
+     * de tarjetas (CardLayout) y añade todas las pantallas del juego (bienvenida,
+     * instrucciones, juego y Game Over). Muestra la pantalla de bienvenida por defecto.
+     */
     public VentanaPrincipal() {
         setTitle("StarRunner: Escape de la nebulosa");
         setSize(ANCHO_VENTANA, ALTO_VENTANA);
@@ -76,13 +76,13 @@ public class VentanaPrincipal extends JFrame {
             if (nombreJugador.isEmpty()) {
                 nombreJugador = "Piloto Anónimo";
             }
-            NaveJugador naveJugador = new NaveJugador(ANCHO_VENTANA / 2 - 36, ALTO_VENTANA - 125,72,72,6, nombreJugador);
+            NaveJugador naveJugador = new NaveJugador(ANCHO_VENTANA / 2 - 36, ALTO_VENTANA - 125, 72, 72, 6, nombreJugador);
             panelJuego.setJugador(naveJugador);
 
-            if(controladorJuego != null) {
+            if (controladorJuego != null) {
                 controladorJuego.finalizarPartida();
             }
-            controladorJuego = new ControladorJuego(naveJugador , panelJuego, this);
+            controladorJuego = new ControladorJuego(naveJugador, panelJuego, this);
             sonidoMenu.detenerTodo();
 
             mostrarPantalla(PANTALLA_JUEGO);
