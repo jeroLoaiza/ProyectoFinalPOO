@@ -3,6 +3,13 @@ package proyectofinal.mvc.vista;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Panel de instrucciones que muestra los controles y las reglas del juego.
+ * Permite al usuario volver a la pantalla de bienvenida mediante un botón.
+ *
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ * @version 2.0
+ */
 public class PanelInstrucciones extends JPanel{
     private VentanaPrincipal ventana;
     private JButton JButtonVolverAlInicio;
@@ -19,6 +26,12 @@ public class PanelInstrucciones extends JPanel{
     private JLabel JLabelInstruccion5;
     private JPanel JPanelMainInstrucciones;
 
+    /**
+     * Constructor del panel de instrucciones. Configura el diseño principal
+     * y asigna la acción al botón de volver al inicio.
+     *
+     * @param ventana la ventana principal de la aplicación
+     */
     public PanelInstrucciones(VentanaPrincipal ventana) {
         this.ventana = ventana;
         setLayout(new BorderLayout());

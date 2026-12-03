@@ -13,6 +13,9 @@ import java.util.List;
 /**
  * Panel que muestra la pantalla de Game Over con el resumen de la partida,
  * la tabla de los mejores puntajes y botones para reiniciar o salir.
+ *
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ * @version 2.0
  */
 public class PanelGameOver extends JPanel {
 
@@ -20,7 +23,6 @@ public class PanelGameOver extends JPanel {
     private GestorRanking gestorRanking;
     private DefaultTableModel modeloTabla;
 
-    // Estos atributos los enlaza automáticamente IntelliJ con tu PanelGameOver.form
     private JPanel panelPrincipal;
     private JLabel lblTitulo;
     private JLabel lblResumen;
@@ -31,11 +33,16 @@ public class PanelGameOver extends JPanel {
     private JButton btnVerTodos;
     private boolean mostrandoTodos = false;
 
+    /**
+     * Constructor del panel de Game Over. Configura el diseño del formulario
+     * y crea la instancia del gestor de ranking.
+     *
+     * @param ventana la ventana principal de la aplicación
+     */
     public PanelGameOver(VentanaPrincipal ventana) {
         this.ventana = ventana;
         this.gestorRanking = new GestorRanking();
 
-        // Monta el formulario diseñado en IntelliJ dentro de este JPanel
         setLayout(new BorderLayout());
         add(panelPrincipal, BorderLayout.CENTER);
 
@@ -43,6 +50,10 @@ public class PanelGameOver extends JPanel {
         configurarBotones();
     }
 
+    /**
+     * Configura la tabla de ranking con sus columnas, encabezado y renderizadores.
+     * La tabla no es editable y muestra el puesto, piloto, puntaje y tiempo.
+     */
     private void configurarTabla() {
         String[] columnas = {"Puesto", "Piloto", "Puntaje", "Tiempo"};
         modeloTabla = new DefaultTableModel(columnas, 0) {
@@ -73,6 +84,12 @@ public class PanelGameOver extends JPanel {
         }
     }
 
+    /**
+     * Configura las acciones de los botones: Ver todos/Top 3, Salir y Reiniciar.
+     * - Ver todos/Top 3: alterna entre mostrar el ranking completo o solo el top 3.
+     * - Salir: limpia los campos de bienvenida y vuelve a la pantalla principal.
+     * - Reiniciar: limpia los campos de bienvenida y vuelve a la pantalla principal.
+     */
     private void configurarBotones() {
 
         btnVerTodos.addActionListener(e -> {
@@ -92,6 +109,11 @@ public class PanelGameOver extends JPanel {
         });
     }
 
+    /**
+     * Actualiza la tabla de ranking según el modo actual (Top 3 o historial completo).
+     * - Si se muestra Top 3: actualiza el título y los botones.
+     * - Si se muestra historial completo: actualiza el título y los botones.
+     */
     private void actualizarTablaRanking() {
         modeloTabla.setRowCount(0);
 

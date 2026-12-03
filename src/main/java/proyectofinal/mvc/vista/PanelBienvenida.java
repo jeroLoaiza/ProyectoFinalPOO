@@ -5,6 +5,14 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * Panel de bienvenida que muestra la pantalla inicial del juego.
+ * Permite al usuario ingresar su nombre, iniciar la partida,
+ * ver las instrucciones o salir de la aplicación.
+ *
+ * @author Esteban Murillo, Jeronimo Loaiza y Kevin ng
+ * @version 2.0
+ */
 public class PanelBienvenida extends JPanel {
     private JPanel panelRaiz;
     private JTextField JTextFieldNombre;
@@ -22,6 +30,12 @@ public class PanelBienvenida extends JPanel {
 
     private VentanaPrincipal ventana;
 
+    /**
+     * Constructor del panel de bienvenida. Configura el diseño principal y
+     * asigna las acciones a los botones de iniciar, instrucciones y salir.
+     *
+     * @param ventana la ventana principal de la aplicación
+     */
     public PanelBienvenida(VentanaPrincipal ventana) {
         this.ventana = ventana;
         setLayout(new BorderLayout());
@@ -68,6 +82,13 @@ public class PanelBienvenida extends JPanel {
         }
     }
 
+    /**
+     * Valida que el nombre del jugador no esté vacío y solo contenga letras.
+     * Si el nombre es válido, permite iniciar el juego; de lo contrario, muestra
+     * un mensaje de error.
+     *
+     * @return true si el nombre es válido, false en caso contrario
+     */
     private boolean validarNombre() {
         String nombrePiloto = getNombreJugador();
 
@@ -88,6 +109,12 @@ public class PanelBienvenida extends JPanel {
         return true;
     }
 
+    /**
+     * Establece la acción que se ejecutará al pulsar el botón de iniciar.
+     * Reemplaza cualquier acción previa configurada en el botón.
+     *
+     * @param accion la acción a ejecutar cuando se pulse el botón de iniciar
+     */
     public void setAccionIniciar(Runnable accion) {
         if (JButtonIniciar == null) {
             return;
@@ -105,20 +132,39 @@ public class PanelBienvenida extends JPanel {
         });
     }
 
+    /**
+     * Obtiene el nombre del jugador ingresado en el campo de texto.
+     * Si el campo es nulo o está vacío, retorna una cadena vacía.
+     *
+     * @return el nombre del jugador ingresado
+     */
     public String getNombreJugador() {
         return JTextFieldNombre != null ? JTextFieldNombre.getText().trim() : "";
     }
 
+    /**
+     * Limpia el campo de nombre del jugador.
+     */
     public void limpiarCampos() {
         if (JTextFieldNombre != null) {
             JTextFieldNombre.setText("");
         }
     }
 
+    /**
+     * Obtiene el botón de iniciar.
+     *
+     * @return el botón de iniciar
+     */
     public JButton getBtnIniciar() {
         return JButtonIniciar;
     }
 
+    /**
+     * Obtiene el botón de instrucciones.
+     *
+     * @return el botón de instrucciones
+     */
     public JButton getBtnInstrucciones() {
         return JButtonInstrucciones;
     }
