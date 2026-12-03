@@ -69,19 +69,19 @@ public class PanelJuego extends JPanel {
      */
     private void cargarImagenes(){
         try{
-            spriteNaveJugador = ImageIO.read(getClass().getResource("/nave.png"));
-            spriteNaveJugadorPoder = ImageIO.read(getClass().getResource("/navepoder.png"));
+            spriteNaveJugador = ImageIO.read(getClass().getResource("/imagenes/nave.png"));
+            spriteNaveJugadorPoder = ImageIO.read(getClass().getResource("/imagenes/navepoder.png"));
 
-            spritesAsteroide[0] = ImageIO.read(getClass().getResource("/asteroide1.png"));
-            spritesAsteroide[1] = ImageIO.read(getClass().getResource("/asteroide2.png"));
-            spritesAsteroide[2] = ImageIO.read(getClass().getResource("/asteroide3.png"));
+            spritesAsteroide[0] = ImageIO.read(getClass().getResource("/imagenes/asteroide1.png"));
+            spritesAsteroide[1] = ImageIO.read(getClass().getResource("/imagenes/asteroide2.png"));
+            spritesAsteroide[2] = ImageIO.read(getClass().getResource("/imagenes/asteroide3.png"));
 
-            spriteNavePirata = ImageIO.read(getClass().getResource("/navepirata.png"));
-            spritePunto = ImageIO.read(getClass().getResource("/punto.png"));
-            spriteVida = ImageIO.read(getClass().getResource("/vida.png"));
-            spritePoder = ImageIO.read(getClass().getResource("/poder.png"));
+            spriteNavePirata = ImageIO.read(getClass().getResource("/imagenes/navepirata.png"));
+            spritePunto = ImageIO.read(getClass().getResource("/imagenes/punto.png"));
+            spriteVida = ImageIO.read(getClass().getResource("/imagenes/vida.png"));
+            spritePoder = ImageIO.read(getClass().getResource("/imagenes/poder.png"));
 
-            java.net.URL urlFondo = getClass().getResource("/fondo.gif");
+            java.net.URL urlFondo = getClass().getResource("/imagenes/fondo.gif");
             if (urlFondo != null) {
                 fondoAnimado = new ImageIcon(urlFondo).getImage();
             }

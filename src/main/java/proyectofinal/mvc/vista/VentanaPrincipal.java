@@ -100,7 +100,7 @@ public class VentanaPrincipal extends JFrame {
     public void mostrarPantalla(String nombrePantalla) {
         cardLayout.show(contenedorPrincipal, nombrePantalla);
         if (PANTALLA_BIENVENIDA.equals(nombrePantalla) && !sonidoMenu.estaSonandoMusica()) {
-            sonidoMenu.reproducir("/inicio.wav", true);
+            sonidoMenu.reproducir("/sonidos/inicio.wav", true);
         }
     }
 

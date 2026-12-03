@@ -14,6 +14,7 @@
         </constraints>
         <properties>
           <font name="Arial Black" size="28" style="1"/>
+          <foreground color="-2555875"/>
           <horizontalAlignment value="0"/>
           <horizontalTextPosition value="0"/>
           <text value="GAME OVER"/>

@@ -41,7 +41,7 @@ public class PanelBienvenida extends JPanel {
             });
         }
 
-        java.net.URL urlLogo = getClass().getResource("/logouam.png");
+        java.net.URL urlLogo = getClass().getResource("/imagenes/logouam.png");
         if (urlLogo != null && JLabelImagen != null) {
             ImageIcon icono = new ImageIcon(urlLogo);
             Image imgEscalada = icono.getImage().getScaledInstance(450, 150, Image.SCALE_SMOOTH);
