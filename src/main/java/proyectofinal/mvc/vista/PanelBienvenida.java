@@ -34,7 +34,9 @@ public class PanelBienvenida extends JPanel {
             JButtonIniciar.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent actionEvent) {
-                    ventana.mostrarPantalla(VentanaPrincipal.PANTALLA_JUEGO);
+                    if (validarNombre()) {
+                        ventana.mostrarPantalla(VentanaPrincipal.PANTALLA_JUEGO);
+                    }
                 }
             });
         }
@@ -66,6 +68,26 @@ public class PanelBienvenida extends JPanel {
         }
     }
 
+    private boolean validarNombre() {
+        String nombrePiloto = getNombreJugador();
+
+        if (nombrePiloto.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Por favor, ingrese el nombre del piloto.", "Campo vacio", JOptionPane.WARNING_MESSAGE);
+            if (JTextFieldNombre != null) {
+                JTextFieldNombre.requestFocus();
+            }
+            return false;
+        }
+        if (!nombrePiloto.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ\\s]+")) {
+            JOptionPane.showMessageDialog(this, "El nombre del piloto solo debe contener letras (sin números ni símbolos).", "Nombre inválido", JOptionPane.ERROR_MESSAGE);
+            if (JTextFieldNombre != null) {
+                JTextFieldNombre.requestFocus();
+            }
+            return false;
+        }
+        return true;
+    }
+
     public void setAccionIniciar(Runnable accion) {
         if (JButtonIniciar == null) {
             return;
@@ -76,7 +98,9 @@ public class PanelBienvenida extends JPanel {
         JButtonIniciar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent actionEvent) {
-                accion.run();
+                if (validarNombre()) {
+                    accion.run();
+                }
             }
         });
     }

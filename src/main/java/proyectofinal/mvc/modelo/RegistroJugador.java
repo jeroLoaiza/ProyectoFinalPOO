@@ -28,8 +28,8 @@ public class RegistroJugador implements Comparable<RegistroJugador> {
     /**
      * Constructor para inicializar un registro completo de partida de un jugador.
      *
-     * @param nombre Nombre del jugador.
-     * @param puntaje Puntaje total alcanzado.
+     * @param nombre         Nombre del jugador.
+     * @param puntaje        Puntaje total alcanzado.
      * @param tiempoSegundos Duracion de la partida en segundos.
      */
     public RegistroJugador(String nombre, int puntaje, int tiempoSegundos) {
@@ -71,7 +71,13 @@ public class RegistroJugador implements Comparable<RegistroJugador> {
      * @param nombre Nuevo nombre para el jugador.
      */
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre del piloto no puede estar vacio.");
+        }
+        if (!nombre.trim().matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ\\s]+")) {
+            throw new IllegalArgumentException("El nombre solo puede contener letras y espacios.");
+        }
+        this.nombre = nombre.trim();
     }
 
     /**
@@ -97,7 +103,7 @@ public class RegistroJugador implements Comparable<RegistroJugador> {
      *
      * @param otro Registro con el que se va a comparar.
      * @return Un valor negativo si este registro tiene mayor puntaje que el otro,
-     *         cero si tienen igual puntaje, o un valor positivo si tiene menor puntaje.
+     * cero si tienen igual puntaje, o un valor positivo si tiene menor puntaje.
      */
     @Override
     public int compareTo(RegistroJugador otro) {
