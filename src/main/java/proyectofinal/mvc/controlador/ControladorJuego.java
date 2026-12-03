@@ -113,7 +113,7 @@ public class ControladorJuego implements KeyListener, ActionListener {
         timerGenerador.start();
         timerSegundos.start();
 
-        sonido.reproducir("/juego.wav", true);
+        sonido.reproducir("/sonidos/juego.wav", true);
     }
 
     /**
@@ -256,15 +256,15 @@ public class ControladorJuego implements KeyListener, ActionListener {
         String tipo = item.getTipo();
         if (ItemEspacial.TIPO_PUNTOS.equals(tipo)) {
             jugador.sumarPuntaje(item.getValor());
-            sonido.reproducir("/punto.wav", false);
+            sonido.reproducir("/sonidos/punto.wav", false);
         } else if (ItemEspacial.TIPO_VIDA.equals(tipo)) {
             if (jugador.getVidas() < 3) {
                 jugador.recuperarVida();
             }
-            sonido.reproducir("/vida.wav", false);
+            sonido.reproducir("/sonidos/vida.wav", false);
         } else if (ItemEspacial.TIPO_PODER.equals(tipo)) {
             activarSuperpoderTemporal(item.getValor() * 1000);
-            sonido.reproducir("/poder.wav", false);
+            sonido.reproducir("/sonidos/poder.wav", false);
         }
     }
 
@@ -278,10 +278,10 @@ public class ControladorJuego implements KeyListener, ActionListener {
     private void aplicarColisionEnemigo(Enemigo enemigo) {
         if (jugador.tieneSuperpoder()) {
             jugador.sumarPuntaje(100);
-            sonido.reproducir("/punto.wav", false);
+            sonido.reproducir("/sonidos/punto.wav", false);
         } else {
             jugador.setVidas(jugador.getVidas() - enemigo.getImpacto());
-            sonido.reproducir("/colision.wav", false);
+            sonido.reproducir("/sonidos/colision.wav", false);
 
             if (jugador.getVidas() <= 0 && !partidaTerminada) {
                 finalizarPartida();
@@ -324,7 +324,7 @@ public class ControladorJuego implements KeyListener, ActionListener {
             timerSuperpoder.stop();
         }
         sonido.detenerTodo();
-        sonido.reproducir("/gameover.wav", false);
+        sonido.reproducir("/sonidos/gameover.wav", false);
     }
 
     /**

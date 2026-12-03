@@ -75,7 +75,7 @@ public class PanelInstrucciones extends JPanel {
      */
     private void cargarImagen() {
         try {
-            URL url = getClass().getResource("/fondoinstrucciones.jpg");
+            URL url = getClass().getResource("/imagenes/fondoinstrucciones.jpg");
             if (url != null) {
                 imagenFondo = ImageIO.read(url);
             } else {

@@ -54,15 +54,15 @@ public class PanelGameOver extends JPanel {
         tablaRanking.setModel(modeloTabla);
         tablaRanking.setRowHeight(26);
         tablaRanking.setFont(new Font("Monospaced", Font.BOLD, 12));
-        tablaRanking.setForeground(Color.WHITE);
-        tablaRanking.setBackground(new Color(16, 22, 38));
-        tablaRanking.setGridColor(new Color(0, 210, 240));
+        tablaRanking.setForeground(Color.BLACK);
+        tablaRanking.setBackground(new Color(255, 255, 255));
+        tablaRanking.setGridColor(new Color(0, 0, 0));
         tablaRanking.setEnabled(false);
         tablaRanking.setFocusable(false);
 
         tablaRanking.getTableHeader().setFont(new Font("Monospaced", Font.BOLD, 12));
-        tablaRanking.getTableHeader().setBackground(new Color(20, 30, 52));
-        tablaRanking.getTableHeader().setForeground(new Color(130, 255, 130));
+        tablaRanking.getTableHeader().setBackground(new Color(255, 255, 255));
+        tablaRanking.getTableHeader().setForeground(new Color(84, 0, 255));
         tablaRanking.getTableHeader().setReorderingAllowed(false);
 
         DefaultTableCellRenderer centrado = new DefaultTableCellRenderer();
