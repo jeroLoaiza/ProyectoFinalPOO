@@ -9,6 +9,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
 
+
 /**
  * Panel que muestra la pantalla de Game Over con el resumen de la partida,
  * la tabla de los mejores puntajes y botones para reiniciar o salir.
