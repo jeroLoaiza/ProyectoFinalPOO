@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns="http://www.intellij.com/uidesigner/form/" version="1" bind-to-class="proyectofinal.mvc.vista.PanelInstrucciones">
+  <grid id="27dc6" binding="JPanelMainInstrucciones" layout-manager="GridLayoutManager" row-count="12" column-count="3" same-size-horizontally="false" same-size-vertically="false" hgap="8" vgap="-1">
+    <margin top="20" left="20" bottom="20" right="20"/>
+    <constraints>
+      <xy x="20" y="20" width="1014" height="412"/>
+    </constraints>
+    <properties>
+      <maximumSize width="500" height="800"/>
+      <preferredSize width="500" height="800"/>
+    </properties>
+    <border type="none"/>
+    <children>
+      <component id="44ae3" class="javax.swing.JLabel" binding="JLabelControles">
+        <constraints>
+          <grid row="0" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <font name="Arial Rounded MT Bold" size="16"/>
+          <foreground color="-12222247"/>
+          <text value="Controles"/>
+        </properties>
+      </component>
+      <component id="21eea" class="javax.swing.JLabel" binding="JLabelInstruccion1">
+        <constraints>
+          <grid row="1" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <text value="&lt;html&gt;&lt;body style='width: 330px; text-align: center;'&gt;Control / gamepad: Usar W, A, S ,D o flechas direccionales para mover la nave.&lt;/body&gt;&lt;/html&gt;"/>
+        </properties>
+      </component>
+      <component id="565ae" class="javax.swing.JLabel" binding="JLabelInstruccion2">
+        <constraints>
+          <grid row="2" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <text value="&lt;html&gt;&lt;body style='width: 330px; text-align: center;'&gt;Control / gamepad: Joystick izquierdo o cruceta (Conéctalo antes de abrir el juego)&lt;/body&gt;&lt;/html&gt;"/>
+        </properties>
+      </component>
+      <component id="22e2" class="javax.swing.JLabel" binding="JLabelEnemigos">
+        <constraints>
+          <grid row="3" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <font name="Arial" size="16"/>
+          <foreground color="-12222247"/>
+          <text value="Enemigos"/>
+        </properties>
+      </component>
+      <component id="1babb" class="javax.swing.JLabel" binding="JLabelAsteroides">
+        <constraints>
+          <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <text value="Asteroides: Caen en linea recta     Naves pirata: Caen en zigzag"/>
+        </properties>
+      </component>
+      <component id="5f8c4" class="javax.swing.JLabel" binding="JLabelInstruccion3">
+        <constraints>
+          <grid row="5" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <text value="Si un enemigo te golpea: pierdes una 1 vida"/>
+        </properties>
+      </component>
+      <component id="53efc" class="javax.swing.JLabel" binding="JLabelItems">
+        <constraints>
+          <grid row="6" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <font name="Arial" size="16"/>
+          <foreground color="-12222247"/>
+          <text value="Items"/>
+        </properties>
+      </component>
+      <component id="be0fc" class="javax.swing.JLabel" binding="JLabelSuperPoder">
+        <constraints>
+          <grid row="8" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <font name="Arial" size="16"/>
+          <foreground color="-12222247"/>
+          <text value="Super poder"/>
+        </properties>
+      </component>
+      <component id="cf4e9" class="javax.swing.JLabel" binding="JLabelInstruccion4">
+        <constraints>
+          <grid row="9" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <text value="&lt;html&gt;&lt;body style='width: 330px; text-align: center;'&gt;Tu nave se transforma por 5 s: no pierdes vidas y cada enemigo que choques se destruye: +100 puntos&lt;/body&gt;&lt;/html&gt;"/>
+        </properties>
+      </component>
+      <component id="e0a51" class="javax.swing.JLabel" binding="JLabelEstrella">
+        <constraints>
+          <grid row="7" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="1" use-parent-layout="false">
+            <preferred-size width="481" height="23"/>
+          </grid>
+        </constraints>
+        <properties>
+          <text value="Estrella: +50 puntos        Corazón: +1 vida (máx 3)     Núcleo: Super poder 5 s"/>
+        </properties>
+      </component>
+      <component id="e2817" class="javax.swing.JLabel" binding="JLabelInstruccion5">
+        <constraints>
+          <grid row="10" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <text value="&lt;html&gt;&lt;body style='width: 330px; text-align: center;'&gt;Empiezas con 3 vidas, cada 10 s todo va más rápido, con 0 vidas Game Over y tu puntaje entra al Top 3&lt;/body&gt;&lt;/html&gt;"/>
+        </properties>
+      </component>
+      <component id="67fbb" class="javax.swing.JButton" binding="JButtonVolverAlInicio">
+        <constraints>
+          <grid row="11" column="0" row-span="1" col-span="3" vsize-policy="0" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <text value="Volver al inicio"/>
+        </properties>
+      </component>
+    </children>
+  </grid>
+</form>
